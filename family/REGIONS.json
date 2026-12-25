@@ -1,0 +1,475 @@
+[
+  {
+    "n": 1,
+    "region": [
+      1,
+      1,
+      1,
+      1,
+      8,
+      5,
+      144,
+      1
+    ],
+    "counts": [
+      "entered_0.4 1",
+      "entered_1.4 3",
+      "entered_2.2 17839",
+      "entered_2.3 1360",
+      "entered_2.4 18",
+      "entered_3.2 942322",
+      "entered_3.3 48119",
+      "entered_3.4 328",
+      "entered_4.2 9273341",
+      "entered_4.3 272962",
+      "entered_4.4 2014",
+      "layer_3.2 2373",
+      "layer_3.3 242",
+      "layer_3.4 17",
+      "rays 1280835 max 74249 maxlimit 531696 retries 644434",
+      "visits 1280835 1280835 3264580 24149260 68474216",
+      "iso 2857489 plus 1434604 minus 1453076 both 30191 extra 5 full_fail 9865"
+    ],
+    "raw": {
+      "rays": "43ed7c80c25fc15303abdea2fba138ba37603324fb432bedb8ffa3afa395473d",
+      "open": "9c520667bb4be0ea744c991f3eebdab4d285718481d2dca26a5b9364e691d322"
+    },
+    "primaryCheck": {
+      "counts": "checked 1280835 nodes 98449726 maps 2857489 known extra 3 exclusions 9867 increased 644410",
+      "sha": "da377e4dbee524406aea4546c3cd055f066cfdecbcde6f34d130e1dac776d264"
+    },
+    "altCheck": {
+      "counts": "checked 1450249 nodes 108923070 maps 3211976 known extra 3 exclusions 25272 increased 674396",
+      "sha": "424b331c7d3310dc265bd3a6b28be3eb062c245d2d3d25733c0fda1033fe7267"
+    },
+    "alternate": {
+      "bytes": 20466437,
+      "interval": [
+        1,
+        1,
+        1,
+        1,
+        8,
+        5,
+        144,
+        1
+      ],
+      "key": 1,
+      "sha256": "ee8ef4002ba6b4eef434ccbb4160bf9434db84533f1f3695fd26b79a057fbede",
+      "summary": [
+        "0 nodes / cuts  0/0  0/0  1/0",
+        "1 nodes / cuts  0/0  0/0  3/0",
+        "2 nodes / cuts  14837/5834  1357/1033  18/2",
+        "3 nodes / cuts  921597/907614  47221/45606  328/217",
+        "4 nodes / cuts  13802934/1990004  344516/335597  2014/1609",
+        "embedded 133021 ternary 1679 extensions 42658 points 1450249",
+        "distinct 1450249 high 358957 depth 4"
+      ]
+    }
+  },
+  {
+    "n": 2,
+    "region": [
+      8,
+      1,
+      8,
+      1,
+      62,
+      5,
+      62,
+      1
+    ],
+    "counts": [
+      "entered_0.4 1",
+      "entered_1.4 2",
+      "entered_2.2 1749",
+      "entered_2.3 258",
+      "entered_2.4 7",
+      "entered_3.2 117862",
+      "entered_3.3 7106",
+      "entered_3.4 52",
+      "entered_4.2 2771779",
+      "entered_4.3 61420",
+      "entered_4.4 257",
+      "layer_3.2 639",
+      "layer_3.3 63",
+      "layer_3.4 5",
+      "rays 193220 max 67843 maxlimit 454560 retries 0",
+      "visits 193220 193220 232043 2478985 15412325",
+      "iso 409906 plus 207376 minus 207055 both 4525 extra 0 full_fail 1513"
+    ],
+    "raw": {
+      "rays": "cd36084ff360217a1587c4b3b1a0a6b838cb65230e7bb8c65052854a8f813825",
+      "open": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "primaryCheck": {
+      "counts": "checked 193220 nodes 18509793 maps 409906 known extra 0 exclusions 1513 increased 0",
+      "sha": "5da81249f1de2001d4d88fcefda5a98f53981cd715dcc1645c5ad285337219c6"
+    },
+    "altCheck": {
+      "counts": "checked 216651 nodes 21674216 maps 457546 known extra 0 exclusions 3816 increased 0",
+      "sha": "177dc1473e8698e81c688dc2666294a45a6a19f98841a35cfb5d5cc46ee24154"
+    },
+    "alternate": {
+      "bytes": 3068900,
+      "interval": [
+        8,
+        1,
+        8,
+        1,
+        62,
+        5,
+        62,
+        1
+      ],
+      "key": 2,
+      "sha256": "14daa1e21bc8f6d8bdf9fd224142163a7d4ab2d044bc8948dc3e4e76a4f33d7f",
+      "summary": [
+        "0 nodes / cuts  0/0  0/0  1/0",
+        "1 nodes / cuts  0/0  0/0  2/0",
+        "2 nodes / cuts  1577/558  257/216  7/1",
+        "3 nodes / cuts  114603/112700  6939/6729  52/34",
+        "4 nodes / cuts  6332363/647942  76742/75873  265/226",
+        "embedded 15234 ternary 357 extensions 2732 points 216651",
+        "distinct 216651 high 330505 depth 4"
+      ]
+    }
+  },
+  {
+    "n": 3,
+    "region": [
+      2,
+      9,
+      2,
+      2,
+      48,
+      6,
+      48,
+      1
+    ],
+    "counts": [
+      "entered_0.4 1",
+      "entered_1.4 3",
+      "entered_2.2 11744",
+      "entered_2.3 1063",
+      "entered_2.4 16",
+      "entered_3.2 432113",
+      "entered_3.3 25485",
+      "entered_3.4 160",
+      "entered_4.2 5192281",
+      "entered_4.3 144011",
+      "entered_4.4 847",
+      "layer_3.2 285",
+      "layer_3.3 48",
+      "layer_3.4 8",
+      "rays 422085 max 88285 maxlimit 643344 retries 39670",
+      "visits 422085 422085 811592 7681292 34496984",
+      "iso 1097787 plus 551487 minus 547947 both 1647 extra 2 full_fail 2489"
+    ],
+    "raw": {
+      "rays": "45d303326bdd8f9e5395a1ccbc0b4d8c13866ee7837d43b08f17104492d03ec2",
+      "open": "12d642cbd40336f2ea44d8958fa69cdd5a8ee43a5d827167b5fb21a0990ef03a"
+    },
+    "primaryCheck": {
+      "counts": "checked 422085 nodes 43834038 maps 1097787 known extra 2 exclusions 2489 increased 39670",
+      "sha": "fc9044d556687d6f9536b0497b2352d2815102a5edfe8107fd856ace70656a94"
+    },
+    "altCheck": {
+      "counts": "checked 505705 nodes 51156683 maps 1288006 known extra 2 exclusions 4793 increased 43670",
+      "sha": "26841f3292878f45fcf40a8e2a1d81b7c6c49ec0ce7d99eb29d767baf6c41489"
+    },
+    "alternate": {
+      "bytes": 7321970,
+      "interval": [
+        2,
+        9,
+        2,
+        2,
+        48,
+        6,
+        48,
+        1
+      ],
+      "key": 3,
+      "sha256": "fccd75787a2681aee93e4ef1717f4ea7993277792ca981d1991c021b5710571b",
+      "summary": [
+        "0 nodes / cuts  0/0  0/0  1/0",
+        "1 nodes / cuts  0/0  0/0  3/0",
+        "2 nodes / cuts  9639/4232  1061/808  16/2",
+        "3 nodes / cuts  451887/446504  25504/24804  160/101",
+        "4 nodes / cuts  8368865/510727  156454/153188  847/673",
+        "embedded 36996 ternary 128 extensions 16834 points 505705",
+        "distinct 505705 high 237013 depth 4"
+      ]
+    }
+  },
+  {
+    "n": 4,
+    "region": [
+      1,
+      6,
+      1,
+      1,
+      36,
+      9,
+      36,
+      1
+    ],
+    "counts": [
+      "entered_0.4 1",
+      "entered_1.4 3",
+      "entered_2.2 19024",
+      "entered_2.3 1614",
+      "entered_2.4 19",
+      "entered_3.2 667347",
+      "entered_3.3 35436",
+      "entered_3.4 211",
+      "entered_4.2 8007435",
+      "entered_4.3 225575",
+      "entered_4.4 1140",
+      "layer_3.2 396",
+      "layer_3.3 75",
+      "layer_3.4 13",
+      "rays 721327 max 75733 maxlimit 574800 retries 26175",
+      "visits 721327 721327 1446650 14127207 85116502",
+      "iso 2444285 plus 1204998 minus 1241296 both 2009 extra 0 full_fail 12727"
+    ],
+    "raw": {
+      "rays": "0b4513c4eb0d90b3a1c7e0b7dde00363f9f1dcfe92036db6e7a9c80e0256e067",
+      "open": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "primaryCheck": {
+      "counts": "checked 721327 nodes 102133013 maps 2444285 known extra 0 exclusions 12727 increased 26175",
+      "sha": "5f71527f6c8b05b343292db4a796c50916b6daa3975f45bf4d482746cb21cdf6"
+    },
+    "altCheck": {
+      "counts": "checked 888629 nodes 115695317 maps 2879722 known extra 0 exclusions 22744 increased 28975",
+      "sha": "51563c31b318992a17e90ae8f9efbcb2df930d9d9830809c17ed6179b97e19da"
+    },
+    "alternate": {
+      "bytes": 13095161,
+      "interval": [
+        1,
+        6,
+        1,
+        1,
+        36,
+        9,
+        36,
+        1
+      ],
+      "key": 4,
+      "sha256": "dd4ee2d1f0aff259b994cbe931b339e2dc239506d48b91f441f1a0d1ec73cdcb",
+      "summary": [
+        "0 nodes / cuts  0/0  0/0  1/0",
+        "1 nodes / cuts  0/0  0/0  3/0",
+        "2 nodes / cuts  15972/7581  1609/1258  19/2",
+        "3 nodes / cuts  708695/700250  35763/34799  211/134",
+        "4 nodes / cuts  11221534/558920  240955/236487  1140/925",
+        "embedded 57203 ternary 86 extensions 23555 points 888629",
+        "distinct 888629 high 156125 depth 4"
+      ]
+    }
+  },
+  {
+    "n": 5,
+    "region": [
+      1,
+      9,
+      1,
+      1,
+      24,
+      12,
+      24,
+      1
+    ],
+    "counts": [
+      "entered_0.4 1",
+      "entered_1.4 4",
+      "entered_2.2 22179",
+      "entered_2.3 1990",
+      "entered_2.4 21",
+      "entered_3.2 497780",
+      "entered_3.3 29001",
+      "entered_3.4 210",
+      "entered_4.2 6772896",
+      "entered_4.3 214882",
+      "entered_4.4 1528",
+      "layer_3.2 300",
+      "layer_3.3 85",
+      "layer_3.4 15",
+      "rays 392952 max 66241 maxlimit 457968 retries 5854",
+      "visits 392952 392952 936319 9033236 71511400",
+      "iso 1546893 plus 768946 minus 779648 both 1701 extra 0 full_fail 16642"
+    ],
+    "raw": {
+      "rays": "a788bbc84af4482f6e668c97304fc6592dcb3cd57c092acc31cd092310fc08e6",
+      "open": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "primaryCheck": {
+      "counts": "checked 392952 nodes 82266859 maps 1546893 known extra 0 exclusions 16642 increased 5854",
+      "sha": "6b1c78825154d234d2724f2501a969401ebc52d0358a337eb39b45704f757de3"
+    },
+    "altCheck": {
+      "counts": "checked 560593 nodes 97742093 maps 2107795 known extra 0 exclusions 22689 increased 6366",
+      "sha": "7d71bc483654b09f5c1b3b4380ae669f5f9a4780ce45f5d3570d1625247f644f"
+    },
+    "alternate": {
+      "bytes": 8308612,
+      "interval": [
+        1,
+        9,
+        1,
+        1,
+        24,
+        12,
+        24,
+        1
+      ],
+      "key": 5,
+      "sha256": "111f98115943b5a4df9fd9f14c21d617fde69f5dd84087b5e8e986e24156d788",
+      "summary": [
+        "0 nodes / cuts  0/0  0/0  1/0",
+        "1 nodes / cuts  0/0  0/0  4/0",
+        "2 nodes / cuts  16505/7755  1983/1412  21/2",
+        "3 nodes / cuts  593712/585402  30699/29728  210/134",
+        "4 nodes / cuts  7515189/377800  217746/213535  1528/1332",
+        "embedded 54965 ternary 27 extensions 21296 points 560593",
+        "distinct 560593 high 59801 depth 4"
+      ]
+    }
+  },
+  {
+    "n": 6,
+    "region": [
+      1,
+      12,
+      1,
+      1,
+      18,
+      36,
+      18,
+      1
+    ],
+    "counts": [
+      "entered_0.4 1",
+      "entered_1.4 4",
+      "entered_2.2 18631",
+      "entered_2.3 1382",
+      "entered_2.4 18",
+      "entered_3.2 380830",
+      "entered_3.3 20840",
+      "entered_3.4 160",
+      "entered_4.2 25289875",
+      "entered_4.3 384224",
+      "entered_4.4 1269",
+      "layer_3.2 201",
+      "layer_3.3 59",
+      "layer_3.4 9",
+      "rays 634091 max 126707 maxlimit 1058016 retries 484",
+      "visits 634091 634091 1148157 13831794 129300999",
+      "iso 2731830 plus 1373731 minus 1370538 both 12439 extra 6 full_fail 52354"
+    ],
+    "raw": {
+      "rays": "50956e338668a95a78f939ba503d5eaa0ae609bb3fdb1a4fae4e678e57e9ba03",
+      "open": "3cd63551d2fd4dc68552db749db65193e445e85cba3b3fc840f61e421d4bd2c0"
+    },
+    "primaryCheck": {
+      "counts": "checked 634091 nodes 145549064 maps 2731830 known extra 0 exclusions 52360 increased 485",
+      "sha": "8bdf40f6f8c55bdc839ef583097e9fcecc49f8b2ceda0123e4fb0dbc701d910f"
+    },
+    "altCheck": {
+      "counts": "checked 832364 nodes 171194752 maps 3539422 known extra 0 exclusions 75692 increased 580",
+      "sha": "644ef321b082e91871b1b7618a59687f9102a93073976fcfa44c1b07bf2bd1e2"
+    },
+    "alternate": {
+      "bytes": 12330683,
+      "interval": [
+        1,
+        12,
+        1,
+        1,
+        18,
+        36,
+        18,
+        1
+      ],
+      "key": 6,
+      "sha256": "bf540ab2caf8fbca75cf6c877482177e1d7d2c4839b41d9ab45743e05043c435",
+      "summary": [
+        "0 nodes / cuts  0/0  0/0  1/0",
+        "1 nodes / cuts  0/0  0/0  4/0",
+        "2 nodes / cuts  14737/7241  1376/937  18/2",
+        "3 nodes / cuts  442694/436148  21738/21004  160/104",
+        "4 nodes / cuts  29322219/1279566  382389/379060  1269/1128",
+        "embedded 54201 ternary 20 extensions 18993 points 832364",
+        "distinct 832364 high 155017 depth 4"
+      ]
+    }
+  },
+  {
+    "n": 7,
+    "region": [
+      1,
+      1,
+      1,
+      1,
+      2,
+      108,
+      2,
+      1
+    ],
+    "counts": [
+      "entered_0.4 1",
+      "entered_1.4 2",
+      "entered_2.2 4239",
+      "entered_2.3 441",
+      "entered_2.4 6",
+      "entered_3.2 158687",
+      "entered_3.3 10745",
+      "entered_3.4 112",
+      "entered_4.2 1966687",
+      "entered_4.3 99633",
+      "entered_4.4 517",
+      "rays 172432 max 47965 maxlimit 435840 retries 77068",
+      "visits 172432 172432 430475 4446543 12352973",
+      "iso 539817 plus 276185 minus 272080 both 8448 extra 0 full_fail 2394"
+    ],
+    "raw": {
+      "rays": "40f4ec76d620ee5775a3dab600e5dab5adac272fb04ce4c6a9c0c28caa54835d",
+      "open": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "primaryCheck": {
+      "counts": "checked 172432 nodes 17574855 maps 539817 known extra 0 exclusions 2394 increased 77044",
+      "sha": "fae9b74de12f9fbac5e19ca32a718d43621052b2d882d5175e82ba42843cec58"
+    },
+    "altCheck": {
+      "counts": "checked 209216 nodes 20503966 maps 668550 known extra 0 exclusions 2521 increased 79342",
+      "sha": "6bb758dc590f0060e695af7aa31afc787cd94a0f0686ba90661a5489cfb54d61"
+    },
+    "alternate": {
+      "bytes": 2938651,
+      "interval": [
+        1,
+        1,
+        1,
+        1,
+        2,
+        108,
+        2,
+        1
+      ],
+      "key": 7,
+      "sha256": "277d5f6d233000b17ef99f10b3dc69e3c21ca6cd83e4924d130203941313d7b0",
+      "summary": [
+        "0 nodes / cuts  0/0  0/0  1/0",
+        "1 nodes / cuts  0/0  0/0  2/0",
+        "2 nodes / cuts  2227/1178  441/275  6/0",
+        "3 nodes / cuts  184891/182067  10981/10597  112/79",
+        "4 nodes / cuts  1879781/308284  97413/95594  517/423",
+        "embedded 26212 ternary 0 extensions 9161 points 209216",
+        "distinct 209216 high 47965 depth 4"
+      ]
+    }
+  }
+]

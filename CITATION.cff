@@ -1,0 +1,27 @@
+cff-version: 1.2.0
+message: "Please cite the paper below when using its results or its verification programs."
+title: "Which lattices share a length spectrum? The Conway–Sloane family and the 105 pencil"
+type: software
+authors:
+  - name: "bigjokker"
+version: "1.0.0"
+date-released: "2026-12-25"
+license:
+  - MIT
+  - CC-BY-4.0
+abstract: "For every member of the four-dimensional Conway–Sloane family with arbitrary positive real weights, and for every member of the 105 pencil, the paper determines all lattices in any four-dimensional Euclidean space with the same length counts. Apart from the two members of the pair there is no further isometry class, except on six rays of the Conway–Sloane family where the four presentations of a row share one spectrum with exactly three classes. At a repeated weight, and at five slopes of the reduced 105 interval, the two members are isometric. Assuming the published marked relative-index-two classification, a rank-four spectrum with at least one relative-index-two placement of distinct classes has a placement graph that is a single edge or a path on three vertices. The proofs are computer-assisted. Standard-library Python programs and two compiled C++ covers regenerate the finite computations. The code is under MIT and the paper, guides, data and expected output under CC BY 4.0. The author used AI assistance. There is no independent human referee report."
+keywords:
+  - "lattices"
+  - "theta series"
+  - "length spectrum"
+  - "isospectral lattices"
+  - "Conway–Sloane family"
+  - "computer-assisted proof"
+preferred-citation:
+  type: unpublished
+  authors:
+    - name: "bigjokker"
+  title: "Which lattices share a length spectrum? The Conway–Sloane family and the 105 pencil"
+  year: 2026
+  version: "1.0.0"
+  notes: "Computer-assisted research preprint, version 1.0.0 with verification programs, 25 December 2026."

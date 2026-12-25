@@ -1,0 +1,72 @@
+# Expected deterministic output summary (verification programs of the paper, version 1.0.0)
+# Run with Python 3.10+, flags -I -B, assertions enabled (never -O or -OO).
+# Elapsed times and host-specific absolute paths vary by machine; counts, verdicts, and digests are deterministic.
+
+$ python -I -B integrity.py
+PASS integrity: 74 files verified (hash identity only; proves no theorem)
+
+$ python -I -B reader.py example
+Run integrity.py
+PASS integrity: 74 files verified (hash identity only; proves no theorem)
+Three exceptional Conway-Sloane spectra (Gram scale G_eps(w)/6, common minimum 24):
+Row | w                 | w'                | det(G/6) | pairs<=70 | J(+, -, +', -') at 70          | distinct@69
+I   | (1, 10, 46, 115)  | (2, 5, 23, 230)   |   846400 |        15 | (165550, 163434, 158384, 163434) | 2/3 (fails)
+II  | (1, 22, 34, 187)  | (2, 11, 17, 374)  |  2238016 |         6 | (21808, 30500, 21808, 21776)   | 2/3 (fails)
+III | (1, 28, 52, 91)   | (4, 7, 13, 364)   |  2119936 |         8 | (51036, 50068, 50388, 50068)   | 2/3 (fails)
+Distinct determinants at minimum 24 prove the three spectra are inequivalent up to common scale.
+Equal J never proves isometry; explicit unimodular row maps (det +/-1) prove the repeated classes.
+All three rows lose class separation at cutoff 69 (short prefixes cannot prove exhaustion).
+Run integrity.py
+PASS integrity: 74 files verified (hash identity only; proves no theorem)
+RESULT example: PASS
+
+$ python -I -B reader.py quick
+# Includes example, then:
+Printed joins, nine connected witnesses, every orientation and every leaf verified ff87885561c3c05d326148d3eaa7120a58ca0e53abf1c064222413c4f9706858
+Joined 18 inline models at six inputs e4e467c712075de891047126a65a89cf8af1fbf20d636ad0b65c121cda31c45c
+PASS 5e29509333c4e811b19d8cd6c2d2f102faaf7c713700731ac813a925db0ea9e0
+PASS 9dc60771010eed548b701cbe33de78a7c4f3fa86c48676a2f75bf1101ec4d729
+PASS 3e8504d75023f40dfa1ba7e414e15731838a2af452d90b0952e21161f0334fd2
+PASS fault=none cells=6400 face_cells=5600 gaps=0 certificates=7
+pencil_controls.py: "status": "PASS" (mergers -1,1,3,5,7 -> 32,2,8,2,288 isometries, 1 class; r=0 -> 2 classes; r=-12/5 -> 11/3 -> 2 classes; foil det=25600 gap@28 8 vs 6; coverage member 1=14, member 2=24 tiling [-1, 7])
+symbolic 38 special 208 827 totals [('k0', 208), ('k1', 208), ('k2', 550), ('k3', 8054), ('k4', 50202), ('reject', 23)]
+equal determinant foil [1, 3] 25600 first gap 28 6 8
+dual 9 Counter({'rigid': 7, 'opposite': 2}) bad 0
+top 21 Counter({'low': 128, 'printed': 104, 'square': 8, 'opposite': 6}) bad 0
+pos 1186 Counter({'wrong sum': 17808, 'printed': 17520, 'opposite': 164}) bad 0
+neg 1441 Counter({'wrong sum': 21504, 'printed': 21280, 'opposite': 181}) bad 0
+RESULT quick: PASS
+
+$ python -I -B reader.py native
+# Includes quick, plus pencil/window.py (FULL.json 105273 B, 6345afc7...), height/verify.py (CONE.json 2825 nodes, max 531/14), middlemix/resolve.py (dual=9, top=21, pos=1186, neg=1441)
+RESULT native: PASS
+
+$ python -I -B reader.py compiled --threads 4   # Linux, g++ C++17, OpenMP, GMP C++
+cc1 checked 1280835 nodes 98449726 maps 2857489 known extra 3 exclusions 9867 increased 644410 digest OK
+cc2 checked 193220 nodes 18509793 maps 409906 known extra 0 exclusions 1513 increased 0 digest OK
+cc3 checked 422085 nodes 43834038 maps 1097787 known extra 2 exclusions 2489 increased 39670 digest OK
+cc4 checked 721327 nodes 102133013 maps 2444285 known extra 0 exclusions 12727 increased 26175 digest OK
+cc5 checked 392952 nodes 82266859 maps 1546893 known extra 0 exclusions 16642 increased 5854 digest OK
+cc6 checked 634091 nodes 145549064 maps 2731830 known extra 0 exclusions 52360 increased 485 digest OK
+cc7 checked 172432 nodes 17574855 maps 539817 known extra 0 exclusions 2394 increased 77044 digest OK
+Replay OK primary 7 of 7 regions
+RESULT compiled: PASS
+
+$ python -I -B reader.py other --threads 4      # Linux, g++ C++17, OpenMP (no GMP)
+redo1 checked 1450249 nodes 108923070 maps 3211976 known extra 3 exclusions 25272 increased 674396 digest OK
+redo2 checked 216651 nodes 21674216 maps 457546 known extra 0 exclusions 3816 increased 0 digest OK
+redo3 checked 505705 nodes 51156683 maps 1288006 known extra 2 exclusions 4793 increased 43670 digest OK
+redo4 checked 888629 nodes 115695317 maps 2879722 known extra 0 exclusions 22744 increased 28975 digest OK
+redo5 checked 560593 nodes 97742093 maps 2107795 known extra 0 exclusions 22689 increased 6366 digest OK
+redo6 checked 832364 nodes 171194752 maps 3539422 known extra 0 exclusions 75692 increased 580 digest OK
+redo7 checked 209216 nodes 20503966 maps 668550 known extra 0 exclusions 2521 increased 79342 digest OK
+Replay OK second 7 of 7 regions
+RESULT other: PASS
+
+$ python -I -B reader.py damage
+# 22/22 adverse tests pass (exit 0); on unprivileged Windows symlink creation is reported as skipped_os_privilege; on Linux symlink is pass.
+RESULT damage: PASS
+
+$ python -I -B reader.py all --skip-compiled
+# Exits 3 with overall_status = INCOMPLETE (compiled and other recorded as OPTIONAL_SKIPPED).
+RESULT all: INCOMPLETE

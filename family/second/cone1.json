@@ -1,0 +1,24 @@
+{
+  "bytes": 20466437,
+  "interval": [
+    1,
+    1,
+    1,
+    1,
+    8,
+    5,
+    144,
+    1
+  ],
+  "key": 1,
+  "sha256": "ee8ef4002ba6b4eef434ccbb4160bf9434db84533f1f3695fd26b79a057fbede",
+  "summary": [
+    "0 nodes / cuts  0/0  0/0  1/0",
+    "1 nodes / cuts  0/0  0/0  3/0",
+    "2 nodes / cuts  14837/5834  1357/1033  18/2",
+    "3 nodes / cuts  921597/907614  47221/45606  328/217",
+    "4 nodes / cuts  13802934/1990004  344516/335597  2014/1609",
+    "embedded 133021 ternary 1679 extensions 42658 points 1450249",
+    "distinct 1450249 high 358957 depth 4"
+  ]
+}

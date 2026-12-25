@@ -1,0 +1,1883 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdfauthor={bigjokker},pdftitle={Which lattices share a length spectrum? The Conway-Sloane family and the 105 pencil},
+ pdfsubject={Computer-assisted research preprint, version 1.0.0},bookmarksnumbered=true}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{maintheorem}{Theorem}
+\renewcommand{\themaintheorem}{\Alph{maintheorem}}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\dep}[1]{\textup{[#1]}}
+\newcommand{\Ahund}{A_{105}}
+
+\title{Which lattices share a length spectrum?\\ The Conway--Sloane family and the 105 pencil}
+\author{bigjokker}
+\date{Computer-assisted research preprint, version 1.0.0\\25 December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Two lattices have the same length spectrum when they have the same number of vectors of each length.
+Conway and Sloane gave a four-parameter family of pairs of four-dimensional lattices with equal length spectra.
+For every member of the family, with arbitrary positive real parameters, we determine all lattices in any
+four-dimensional Euclidean space that have its length spectrum. Apart from the two members of the pair there is no
+further isometry class, with one exception: on six rays of parameters the two pairs of a row share one spectrum, and
+that spectrum has exactly three classes. At a repeated parameter the two members are isometric. We prove the
+analogous statement for the 105 pencil of the rank-four relative-index-two classification: there is never a third
+class, and on the closed reduced interval the two members are isometric exactly at five slopes. A rival lattice is
+not assumed to have a rational Gram matrix, a common embedding with the given lattice or any marking. As an
+application, assuming the published marked classification, if some two distinct classes of a rank-four spectrum can be
+placed with an intersection of index two in both, then the graph of such placements is a single edge or a path with
+three vertices, and the paths occur exactly for the three exceptional spectra.
+
+The proofs are computer-assisted. They combine hand arguments, exact finite computations whose programs are included,
+and one cited theorem on ternary lattices. AI systems assisted the author throughout. There is no independent human
+referee report.
+\end{abstract}
+
+\paragraph{How to read this paper.} Section~\ref{sec:intro} states the question and the answer in a table and gives
+one calculation that a reader can repeat by hand. Section~\ref{sec:family} fixes the notation and proves everything
+about the two families that does not need a search: the equality of spectra, the mergers and the three exceptional
+rows. Sections~\ref{sec:transport}--\ref{sec:boxes} prove the inverse theorem for the Conway--Sloane family,
+Section~\ref{sec:pencil} for the 105 pencil, and Section~\ref{sec:graph} draws the consequence for placements of
+relative index two. Section~\ref{sec:parents} treats the six parent lattices and their signed series.
+Section~\ref{sec:verify} explains how to run the checks and which of them are proofs and which are reproductions.
+Section~\ref{sec:deps} lists, for every theorem, what it rests on, and describes the AI assistance.
+
+\paragraph{Dependency tags.} A tag in brackets names what a statement rests on. \dep{CS} is the construction of
+Conway and Sloane \cite[Theorem~1]{CS}; \dep{CH} is the non-isometry theorem of Cervi\~no and Hein
+\cite[Theorem~8]{CH}; \dep{T3} is the equal-covolume ternary cutoff \cite[Theorem~1(1)]{T3}; \dep{IT} is the rank-four
+relative-index-two classification \cite[Theorem~1.1]{IT}. Tags \dep{C:$\ast$} are finite computations of this paper,
+listed in Section~\ref{sec:deps}.
+
+
+\section{The question and the answer}\label{sec:intro}
+
+\subsection{Length spectra}
+A \emph{lattice} of rank four is the set of integral combinations of a basis of a four-dimensional real inner
+product space. Its \emph{length spectrum} is the function that assigns to each $t>0$ the number of its vectors of
+squared length $t$. Throughout, \emph{norm} means squared length. Two lattices with the same length spectrum need not
+be isometric, and the question of this paper is how far from isometric they can be.
+
+\begin{definition}\label{def:rival}
+Let $L$ be a lattice of rank four. A \emph{rival} of $L$ is any lattice $\Lambda$, of any rank and in any real
+inner product space, whose length spectrum equals that of $L$; by Lemma~\ref{unb:lem-poisson} its rank is then four.
+Nothing else is assumed: the Gram matrix of $\Lambda$ may have irrational entries, $\Lambda$ need not lie in the
+space of $L$, and no basis, frame, marking or common sublattice is given. Two lattices are \emph{isometric} if an orthogonal map of their spaces
+carries one onto the other, equivalently if their Gram matrices in some bases agree. A \emph{class} is an isometry
+class.
+\end{definition}
+
+For a lattice $L$ in a space of dimension $n$ write $\theta_L(t)=\sum_{v\in L}e^{-\pi t|v|^2}$ for $t>0$. Equal
+length spectra mean $\theta_L=\theta_\Lambda$ as functions. Two consequences are used everywhere and proved in
+Section~\ref{sec:transport}: as $t\to0$ the series behaves like $\operatorname{covol}(L)^{-1}t^{-n/2}$, so a rival has
+the same rank and the same covolume; and by Poisson summation it then also has the same dual length spectrum.
+
+\subsection{The answer}
+Table~\ref{tab:answer} summarises the main results. The families are defined in Section~\ref{sec:family}: for real
+weights $0<a\le b\le c\le d$ the Conway--Sloane pair $L_+(w),L_-(w)$ with $w=(a,b,c,d)$, and for $s>0$ and slope
+$r=t/s$ in the positive interval the 105 pair $L_1=\Z^4$, $L_2=R\Z^4$ in the metric $s\Ahund+tX$. A \emph{merger}
+means that the two displayed lattices of a pair are isometric. That is a different statement from the existence of a
+third class, which happens only on the six rays.
+
+\begin{table}[!ht]
+\centering\small
+\caption{From length counts to isometry classes. Every rival of the listed lattice is isometric to one of the
+classes counted in the third column, and these classes are distinct.}\label{tab:answer}
+\begin{tabular}{@{}lll@{}}
+\toprule
+Lattice and parameters & Classes with its spectrum & Where\\\midrule
+$L_\pm(w)$, $w$ with a repeated entry & 1 (the two members merge) & Thm~\ref{thm:A}, Lemma~\ref{lem:perm}\\
+$L_\pm(w)$, distinct entries, not on the six rays & 2: $L_+(w)$, $L_-(w)$ & Thm~\ref{thm:A}\\
+$L_\pm(w)$, $w$ on one of the six rays of Table~\ref{tab:rows} & 3 & Thm~\ref{thm:A}, Prop.~\ref{prop:rows}\\
+105 pencil, reduced slope $r\in[-1,7]\setminus\{-1,1,3,5,7\}$ & 2: $L_1$, $L_2$ & Thm~\ref{thm:B}\\
+105 pencil, reduced slope $r\in\{-1,1,3,5,7\}$ & 1 (the two members merge) & Thm~\ref{thm:B}\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{maintheorem}\label{thm:A}
+Let $w=(a,b,c,d)$ be real with $0<a\le b\le c\le d$ and let $\Lambda$ be a rival of $L_+(w)$.
+\begin{enumerate}
+\item If $w$ is not a positive multiple of one of the six weight vectors of Table~\ref{tab:rows}, then $\Lambda$ is
+isometric to $L_+(w)$ or to $L_-(w)$.
+\item If $w=\lambda w_0$ with $\lambda>0$ and $w_0$ one of the six vectors, let $w_0'$ be the other vector in the same
+row. Then $\Lambda$ is isometric to one of $L_+(\lambda w_0)$, $L_-(\lambda w_0)$, $L_+(\lambda w_0')$,
+$L_-(\lambda w_0')$; these four lattices have one length spectrum and form exactly three classes.
+\item $L_+(w)$ and $L_-(w)$ are isometric if and only if two entries of $w$ are equal.
+\end{enumerate}
+\end{maintheorem}
+
+\begin{maintheorem}\label{thm:B}
+Let $s>0$ and $l<t/s<h$ with $l,h=(5\mp\sqrt{105})/2$. Every rival of $\Z^4$ in the metric $s\Ahund+tX$ is isometric to
+$L_1=\Z^4$ or to $L_2=R\Z^4$ in the same metric. Every positive ray is carried into the closed window
+$-1\le t/s\le7$ by parameter symmetries that preserve the pair, and in that window $L_1$ and $L_2$ are isometric
+exactly when $t/s\in\{-1,1,3,5,7\}$.
+\end{maintheorem}
+
+For the next statement call two distinct classes of a common length spectrum \emph{adjacent} if they have
+representatives in one Euclidean space whose intersection has index two in both. The \emph{placement graph} of a
+spectrum has one vertex per class and an edge between adjacent classes. It is defined only after the two inverse
+theorems, and its analysis assumes at least one actual edge.
+
+\begin{maintheorem}[conditional on \dep{IT}]\label{thm:C}
+Let $\sigma$ be the length spectrum of a lattice of rank four whose placement graph has at least one edge. Then the
+graph is a single edge or a path with three vertices. Up to a common scale the paths occur exactly for the three
+spectra of Table~\ref{tab:rows}, and each of their six edges has a unique placement up to simultaneous isometry.
+Nothing is asserted for spectra whose graph has no edge.
+\end{maintheorem}
+
+Theorem~\ref{thm:C} uses the inverse theorems for a third class that comes with no marking: a third vertex is only
+known to share the length spectrum, and Theorems~\ref{thm:A} and~\ref{thm:B} constrain it anyway
+(Section~\ref{sec:graph}).
+
+\subsection{A calculation}\label{sec:calc}
+Here is the smallest of the three exceptional spectra seen through a single number. The data are those of row~II of
+Table~\ref{tab:rows}: $w=(1,22,34,187)$ and $w'=(2,11,17,374)$. In each of the four presentations take the integral
+Gram scale $G/6$ of Section~\ref{sec:rows}, so that in ambient coordinates $\langle x,y\rangle=\sum_i w_ix_iy_i/6$ for
+vectors $x,y\in\Z^4$ of the module. Every vector of norm at most $70$ satisfies $w_ix_i^2\le420$, so a finite box
+contains them all. In each presentation the vectors of norm at most $70$ form exactly six antipodal pairs, one at each
+of the norms $24,40,42,48,54,70$. For $L_+(w)$ representatives are
+\[
+ (12,0,0,0),\ (4,-2,2,0),\ (3,-1,-1,-1),\ (8,2,-2,0),\ (9,1,1,1),\ (1,3,1,-1),
+\]
+and for $L_-(w)$ they are
+\[
+ (12,0,0,0),\ (4,-2,2,0),\ (3,1,1,1),\ (8,2,-2,0),\ (9,-1,-1,-1),\ (1,-3,1,-1),
+\]
+with the matrices of inner products
+\[
+ \begin{pmatrix}24&8&6&16&18&2\\8&40&-2&-32&10&-10\\6&-2&42&8&-36&15\\16&-32&8&48&8&12\\18&10&-36&8&54&-13\\
+ 2&-10&15&12&-13&70\end{pmatrix},\qquad
+ \begin{pmatrix}24&8&6&16&18&2\\8&40&6&-32&2&34\\6&6&42&0&-36&-36\\16&-32&0&48&16&-32\\18&2&-36&16&54&38\\
+ 2&34&-36&-32&38&70\end{pmatrix}.
+\]
+Because each of these norms carries a single antipodal pair, each absolute inner product of two of the vectors is
+determined by the lattice. The pair of norms $40,42$ already separates the two members: the absolute product is $2$
+in $L_+(w)$ and $6$ in $L_-(w)$.
+
+The same comparison can be packaged into one number. For a lattice $L$ let $R$ contain one vector from each antipodal
+pair of nonzero vectors of norm at most $70$ and put
+\[
+ J(L)=\sum_{x,y\in R}\langle x,y\rangle^2 ,
+\]
+summing over ordered pairs and including $x=y$. Then $J(L)=\operatorname{tr}(P^2)$ for the symmetric operator
+$P=\sum_{x\in R}x\,x^{\mathsf T}$, $P(v)=\sum_{x\in R}\langle x,v\rangle x$. Replacing $x$ by $-x$ does not change
+$xx^{\mathsf T}$, and an isometry $\phi\colon L\to L'$ carries the vectors of norm at most $70$ bijectively onto those of
+$L'$ and conjugates $P$ into $\phi P\phi^{-1}$. Hence $J$ is an isometry invariant, and \emph{unequal values prove that
+two lattices are not isometric; equal values prove nothing}. Summing the squares of the entries above gives
+$J(L_+(w))=21808$ and $J(L_-(w))=30500$. The other two presentations give $J(L_+(w'))=21808$ and $J(L_-(w'))=21776$.
+So the four presentations of row~II contain at least three classes, and the explicit unimodular map of
+Proposition~\ref{prop:rows} shows that $L_+(w)$ and $L_+(w')$ are isometric. Table~\ref{tab:rows} gives the twelve
+values for all three rows. At the cutoff $69$ instead of $70$ the statistic takes only two distinct values in every
+row, so the cutoff matters; and no finite agreement of statistics of this kind can prove isometry or exhaustion.
+
+\subsection{What is and is not proved}
+The inverse theorems concern the length spectra of these two families only. They give no bound for other rank-four
+spectra, and they make no statement about the number of classes in spectra that are disjoint from the two families.
+The proofs never assume that a rival lies in a common space with the given lattice or contains a copy of a given
+sublattice: they rebuild a basis of the rival from its own shortest vectors (Lemma~\ref{lem:basis}) and compare Gram
+matrices. A failed attempt to embed a partial basis into a printed member is never used as a rejection. Equality of
+spectra is always proved by a norm-preserving bijection or an explicit unimodular map; a long matching prefix of
+lengths is never taken as evidence of isometry.
+
+\section{The two families and their forward identities}\label{sec:family}
+
+\subsection{The Conway--Sloane family}
+Let $w=(a,b,c,d)$ with all entries positive, $D=\operatorname{diag}(w)$ and
+\[
+ S_0=\begin{pmatrix}0&-1&-1&-1\\1&0&1&-1\\1&-1&0&1\\1&1&-1&0\end{pmatrix},\qquad B_\epsilon=3\epsilon I+S_0,\qquad
+ \epsilon=\pm1 .
+\]
+Let $L_\epsilon(w)\subset\Z^4$ be the row lattice of $B_\epsilon$ with the quadratic form $Q_w(x)=\sum_iw_ix_i^2$, so
+that its Gram matrix in the basis of rows is $G_\epsilon(w)=B_\epsilon DB_\epsilon^{\mathsf T}$. The rows of
+$B_\epsilon$ are the vectors $v^{\pm}_\infty,v^\pm_0,v^\pm_1,v^\pm_2$ of Conway and Sloane \cite[Theorem~1]{CS} in the
+same coordinates, and their metric is $D/12$. Thus our norms are twelve times theirs. Since $B_\epsilon
+B_\epsilon^{\mathsf T}=12I$, a vector $x\in\Z^4$ lies in $L_\epsilon(w)$ if and only if $xB_\epsilon^{\mathsf
+T}\equiv0\pmod{12}$, $|\det B_\epsilon|=144$ and $\det G_\epsilon(w)=144^2abcd$; their determinant $abcd$ is the
+same up to the factor $12^4$.
+
+\begin{proposition}[equality in all degrees \dep{C:pos}]\label{prop:flip}
+Every $x\in L_+(w)\cup L_-(w)$ has a coordinate divisible by $3$. Changing the sign of the first such coordinate is an
+involution that carries $L_+(w)$ onto $L_-(w)$ and keeps every $x_i^2$. Hence $L_+(w)$ and $L_-(w)$ have the same length
+spectrum for every positive $w$.
+\end{proposition}
+
+\begin{proof}
+Membership and the position of the first coordinate divisible by $3$ depend only on $x\bmod12$. The statements were
+checked on all $12^4$ residues: each module occupies $144$ residues, each of them has a coordinate divisible by $3$,
+the map sends the residues of each module onto those of the other and is an involution. Since the map changes no
+$x_i^2$, it preserves $Q_w$ for every $w$.
+\end{proof}
+
+Conway and Sloane prove the equality with a closely related sign change on a sublattice and its cosets
+\cite[Section~2]{CS}; the version above needs no coset bookkeeping.
+
+\begin{lemma}[permutations \dep{C:pos}]\label{lem:perm}
+Every permutation of the four coordinates, combined with suitable coordinate signs, carries $L_+$ onto itself if the
+permutation is even and onto $L_-$ if it is odd. Consequently we may sort the weights, and if two weights are equal the
+transposition of the corresponding coordinates is an isometry of $L_+(w)$ onto $L_-(w)$.
+\end{lemma}
+
+\begin{proof}
+For each of the $24$ permutations all $16$ sign vectors were tested on the $144$ residues of $L_+$ modulo $12$:
+every even permutation has a sign vector preserving $L_+$ and none exchanging, every odd permutation has one
+exchanging and none preserving. A signed permutation matrix is an isometry between $Q_w$ and $Q_{w\pi}$, and between
+$Q_w$ and itself when the permuted weights are equal.
+\end{proof}
+
+\begin{theorem}[Cervi\~no and Hein \dep{CH}]\label{thm:CH}
+If $0<a<b<c<d$, then $L_+(w)$ and $L_-(w)$ are not isometric.
+\end{theorem}
+
+This is \cite[Theorem~8]{CH} (Theorem~5.1 in the arXiv version \cite{CHarxiv}). Their lattices $L_\pm$ are ours, on the
+same coordinates, up to the common factor $12$ in the norm. Theorem~\ref{thm:CH} and Lemma~\ref{lem:perm} give part~3
+of Theorem~\ref{thm:A}. Theorem~\ref{thm:CH} is the only place where non-isometry for general distinct weights is used;
+for the twelve presentations of Table~\ref{tab:rows} it is also checked directly below.
+
+\subsection{The three exceptional rows}\label{sec:rows}
+For the weights of Table~\ref{tab:rows} every Gram matrix $G_\epsilon(w)$ is divisible by $6$ and $G_\epsilon(w)/6$ is
+an even integral matrix. We use this divided scale for the rows only. The four presentations of a row are written
+$+$, $-$, $+'$, $-'$: the sign $\epsilon$ and the weight vector $w$ or $w'$, with the same overall multiplier.
+
+\begin{table}[!ht]
+\centering\small
+\caption{The three exceptional rows. Rows are identified by their exact weight vectors. Labels give the class of
+each presentation; $J$ is the statistic of Section~\ref{sec:calc} at the cutoff $70$ in the scale $G/6$.}
+\label{tab:rows}
+\setlength{\tabcolsep}{5.6pt}
+\begin{tabular}{@{}cllrlrrrr@{}}
+\toprule
+row & $w$ & $w'$ & $\det(G/6)$ & labels $+,-,+',-'$ & $J(+)$ & $J(-)$ & $J(+')$ & $J(-')$\\\midrule
+I & $(1,10,46,115)$ & $(2,5,23,230)$ & 846400 & $0,1,2,1$ & 165550 & 163434 & 158384 & 163434\\
+II & $(1,22,34,187)$ & $(2,11,17,374)$ & 2238016 & $0,1,0,2$ & 21808 & 30500 & 21808 & 21776\\
+III & $(1,28,52,91)$ & $(4,7,13,364)$ & 2119936 & $0,1,2,1$ & 51036 & 50068 & 50388 & 50068\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{proposition}[the rows \dep{C:pos}]\label{prop:rows}
+In each row of Table~\ref{tab:rows} the four presentations have the same length spectrum and form exactly three
+classes, labelled as in the table.
+\begin{enumerate}
+\item The repeated label comes from an explicit unimodular matrix: $UG_-(w)U^{\mathsf T}=G_-(w')$ in rows I and III and
+$UG_+(w)U^{\mathsf T}=G_+(w')$ in row II, in the scale $G/6$, with respectively
+\[
+ \begin{pmatrix}-1&1&1&0\\2&0&0&-1\\-3&0&0&1\\0&3&2&-1\end{pmatrix},\qquad
+ \begin{pmatrix}0&-1&0&0\\1&-1&0&0\\-3&0&-1&-1\\0&3&1&0\end{pmatrix},\qquad
+ \begin{pmatrix}-1&1&1&0\\2&0&0&-1\\-1&0&0&1\\0&1&2&-1\end{pmatrix},
+\]
+each of determinant $1$.
+\item The three values of $J$ in each row are distinct, so the three labels are three classes.
+\item The common scale is forced: $\det(G/6)=16abcd$ takes the same value at $w$ and at $w'$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+Proposition~\ref{prop:flip} gives equal spectra for $\pm$ at $w$ and at $w'$, and part~1 identifies one presentation
+at $w$ with one at $w'$; together the four share one spectrum. Part~1 and the values of $J$ were computed in exact
+integer arithmetic, the vectors of norm at most $72$ by an exact enumeration in basis coordinates and, independently,
+in ambient coordinates. Part~3 is the identity $\det(G_\epsilon(w)/6)=144^2abcd/6^4=16abcd$ and the equality of the
+products of the entries of $w$ and $w'$ in each row.
+\end{proof}
+
+A second check uses two shells at a time. In the scale $G/6$ every shell listed below consists of a single antipodal
+pair in each class, so the absolute inner product of the two representatives is an invariant. In class order $0,1,2$:
+\begin{center}\small
+\begin{tabular}{@{}ccccc@{}}
+\toprule
+row & norms & absolute products & norms & absolute products\\\midrule
+I & $24,46$ & $10,10,2$ & $30,40$ & $10,14,14$\\
+II & $40,42$ & $2,6,2$ & $24,70$ & $2,2,6$\\
+III & $30,56$ & $6,10,10$ & $24,70$ & $10,10,6$\\
+\bottomrule
+\end{tabular}
+\end{center}
+In every row the two shells together separate the three classes.
+
+\begin{proposition}[three spectra up to scale]\label{prop:scale}
+The spectra of rows I, II and III are pairwise not similar: no positive multiple of one equals another.
+\end{proposition}
+
+\begin{proof}
+In the scale $G/6$ each of the twelve presentations has minimum $24$. If $\lambda\sigma_1=\sigma_2$ for two of the
+spectra, comparing minima gives $\lambda=1$. Equal spectra have equal determinants (Lemma~\ref{unb:lem-poisson}), but
+the three determinants in Table~\ref{tab:rows} differ.
+\end{proof}
+
+The six vectors $w,w'$ of the table are pairwise non-proportional, so they span six distinct rays and give three
+spectra up to scale, each with three classes.
+
+\subsection{The 105 pencil}
+The 105 pencil is defined at the start of Section~\ref{sec:pencil}: the members are $L_1=\Z^4$ and $L_2=R\Z^4$
+(column lattices) in the metric $g_{s,t}=s\Ahund+tX$ on the positive set. Their equality of length spectra is the
+forward identity of \cite[Theorem~3.2]{IT}, a bijection $L_1\to L_2$ preserving both quadratic forms; it is the only
+place where \cite{IT} enters the inverse theorem for the pencil.
+
+\section{A rival has the same rank, covolume and dual spectrum}\label{sec:transport}
+Throughout, a lattice $X$ of rank $n$ is a discrete subgroup spanning an $n$-dimensional real Euclidean space $V$, and
+its \emph{determinant} $\det X$ is the Gram determinant of a basis, the square of the covolume. The dual lattice is
+$X^\#=\{y\in V:\langle y,x\rangle\in\Z\text{ for all }x\in X\}$; a basis of $X$ with Gram matrix $G$ has a dual basis
+with Gram matrix $G^{-1}$, so $\det X^\#=(\det X)^{-1}$. For $\tau>0$ put
+\[
+ \theta_X(\tau)=\sum_{x\in X}e^{-\pi\tau|x|^2}=\sum_{t\ge0}N_X(t)\,e^{-\pi\tau t},
+\]
+where $N_X(t)$ is the number of vectors of norm $t$. A rival of a lattice $L$ (Definition~\ref{def:rival}) is any
+lattice $\Lambda$ with $N_\Lambda=N_L$; nothing is assumed about its rank, its frame or a rational structure.
+
+\begin{lemma}[spectrum, rank and determinant]\label{unb:lem-poisson}
+\begin{enumerate}
+\item $N_X$ and $\theta_X$ determine each other.
+\item \textup{(Poisson summation)} $\theta_X(\tau)=(\det X)^{-1/2}\,\tau^{-n/2}\,\theta_{X^\#}(1/\tau)$ for all $\tau>0$.
+\item $\tau^{n/2}\theta_X(\tau)\to(\det X)^{-1/2}$ as $\tau\to0^+$.
+\end{enumerate}
+Consequently a rival $\Lambda$ of $L$ has the same rank and the same determinant as $L$, and $\Lambda^\#$ is a rival
+of $L^\#$.
+\end{lemma}
+
+\begin{proof}
+For part~1, $N_X$ is supported on a discrete set of norms with finite counts, and $\theta_X$ is its Laplace
+transform, which converges for $\tau>0$; a discrete measure is determined by its Laplace transform. Part~2 is the
+Poisson summation formula $\sum_{x\in X}f(x)=\operatorname{vol}(V/X)^{-1}\sum_{y\in X^\#}\hat f(y)$ for
+$f(x)=e^{-\pi\tau|x|^2}$, whose Fourier transform is $\hat f(y)=\tau^{-n/2}e^{-\pi|y|^2/\tau}$, together with
+$\operatorname{vol}(V/X)=(\det X)^{1/2}$. In part~3 the sum $\theta_{X^\#}(1/\tau)$ tends to its term at $y=0$, which
+is $1$. Now let $\Lambda$ be a rival of $L$, of ranks $m$ and $n$. Then $\tau^{n/2}\theta_\Lambda(\tau)=\tau^{n/2}
+\theta_L(\tau)$ has the positive finite limit $(\det L)^{-1/2}$, while by part~3 for $\Lambda$ it behaves like
+$\tau^{(n-m)/2}(\det\Lambda)^{-1/2}$. Hence $m=n$ and $\det\Lambda=\det L$. Part~2 for both lattices then gives
+$\theta_{\Lambda^\#}=\theta_{L^\#}$, and part~1 gives $N_{\Lambda^\#}=N_{L^\#}$.
+\end{proof}
+
+For the Conway--Sloane members Lemma~\ref{unb:lem-poisson} gives rank $4$ and
+\[
+ \det\Lambda=\det G_\epsilon(w)=144^2abcd,\qquad\operatorname{covol}\Lambda=144\sqrt{abcd}
+\]
+for every rival $\Lambda$ of $L_\epsilon(w)$. The dual is again a member, up to scale and order of the axes.
+
+\begin{lemma}[the dual of a member]\label{unb:lem-dual}
+Let $w=(a,b,c,d)$ be positive and $w^\ast=(1/d,1/c,1/b,1/a)$. For $\epsilon=\pm1$:
+\begin{enumerate}
+\item $G_\epsilon(w)^{-1}=G_\epsilon(w^{-1})/144$, where $w^{-1}=(1/a,1/b,1/c,1/d)$;
+\item the lattice $12\,L_\epsilon(w)^\#$, all lengths multiplied by $12$ and so all norms by $144$, is isometric to
+$L_\epsilon(w^\ast)$, with the same sign $\epsilon$;
+\item in the ratios of the sorted weights, $A(w^\ast)=S(w)$, $B(w^\ast)=B(w)$ and $S(w^\ast)=A(w)$.
+\end{enumerate}
+In the normalization of \cite[Theorem~1]{CS}, which divides our norms by $12$, the dual of the member at $w$ is the member
+at $w^{-1}$ exactly: $(G_\epsilon(w)/12)^{-1}=G_\epsilon(w^{-1})/12$.
+\end{lemma}
+
+\begin{proof}
+Since $B_\epsilon B_\epsilon^{\mathsf T}=12I$ we have $B_\epsilon^{-1}=B_\epsilon^{\mathsf T}/12$, hence
+\[
+ G_\epsilon(w)^{-1}=(B_\epsilon^{\mathsf T})^{-1}D^{-1}B_\epsilon^{-1}=\tfrac1{144}\,B_\epsilon D^{-1}B_\epsilon^{\mathsf T}
+ =\tfrac1{144}\,G_\epsilon(w^{-1}),
+\]
+which is part~1 and the last sentence. A lattice with Gram matrix $G^{-1}$ is isometric to the dual, so $12L_\epsilon(w)^\#$
+has Gram matrix $G_\epsilon(w^{-1})$ and is isometric to $L_\epsilon(w^{-1})$. The reversal of the four coordinates is the
+even permutation $(1\,4)(2\,3)$. By Lemma~\ref{lem:perm} it extends by coordinate signs to a map carrying the module
+$L_+$ onto itself. The same holds for $L_-$: the even permutations that extend to maps preserving $L_-$ are the
+conjugates of those preserving $L_+$ by an odd signed permutation exchanging $L_+$ and $L_-$, and these are again
+all even permutations. The resulting signed permutation is an isometry from $Q_{w^{-1}}$ onto $Q_{w^\ast}$. That
+gives part~2. Part~3 is $(1/c)/(1/d)=d/c$, $(1/b)/(1/c)=c/b$ and $(1/a)/(1/b)=b/a$.
+\end{proof}
+
+\begin{proposition}[transport of rivals]\label{unb:prop-transport}
+Let $w$ be sorted and positive. The map $\Lambda\mapsto12\Lambda^\#$ is a bijection from the isometry classes of
+rivals of $L_+(w)$ onto the isometry classes of rivals of $L_+(w^\ast)$. It carries the classes of $L_+(w)$ and
+$L_-(w)$ to those of $L_+(w^\ast)$ and $L_-(w^\ast)$. Its inverse is the same construction, since $(w^\ast)^\ast=w$ and
+$12\,(12\Lambda^\#)^\#=\Lambda$. Hence the list of classes at $w$ is complete if and only if the list at $w^\ast$ is
+complete, and every reduction below may use either orientation of the pair $(A,S)$.
+\end{proposition}
+
+\begin{proof}
+By Lemma~\ref{unb:lem-poisson}, $\Lambda^\#$ is a rival of $L_+(w)^\#$, so $12\Lambda^\#$ is a rival of
+$12L_+(w)^\#$, which is isometric to $L_+(w^\ast)$ by Lemma~\ref{unb:lem-dual}. Isometries commute with taking duals
+and with scaling, so classes go to classes. The same lemma identifies the images of the two members.
+\end{proof}
+
+\begin{corollary}[the six rays]\label{unb:cor-rays}
+In each row of Table~\ref{tab:rows} the products $w_iw'_{5-i}$ do not depend on $i$:
+they equal $230$, $374$ and $364$ in rows I, II and III. Hence $w^\ast$ is a positive multiple of $w'$ and $w'^\ast$ of
+$w$, and the transport of Proposition~\ref{unb:prop-transport} exchanges the two rays of each row. It carries the
+three classes of a row at $\lambda w$ to the three classes of the same row at a multiple of $w'$. The set of
+exceptional rays, and the statement of Theorem~\ref{thm:A}, are invariant under the transport.
+\end{corollary}
+
+For example row I has $w=(1,10,46,115)$ with $(A,B,S)=(10,\tfrac{23}{5},\tfrac52)$, and $w'=(2,5,23,230)$ with
+$(A,B,S)=(\tfrac52,\tfrac{23}{5},10)$, the mirror image.
+
+\begin{remark}[the factor $12$]\label{unb:rem-twelve}
+The paper uses the following normalizations, and each number states which one it is in.
+\begin{center}\small
+\begin{tabular}{@{}lll@{}}
+\toprule
+object & normalization & value\\\midrule
+norms of $L_\epsilon(w)$ & $G_\epsilon(w)=B_\epsilon DB_\epsilon^{\mathsf T}$, $12$ times \cite{CS} & \\
+determinant of $L_\epsilon(w)$ & Gram determinant & $144^2abcd$ (\cite{CS}: $abcd$)\\
+covolume of $L_\epsilon(w)$ & square root of the determinant & $144\sqrt{abcd}$\\
+dual $L_\epsilon(w)^\#$ & Gram matrix $G_\epsilon(w)^{-1}$ & $G_\epsilon(w^{-1})/144$\\
+rescaled dual $12L_\epsilon(w)^\#$ & lengths $\times12$, norms $\times144$ & isometric to $L_\epsilon(w^\ast)$\\
+rows of Table~\ref{tab:rows} & $G/6$ & determinant $16abcd$\\
+doubled Gram of Section~\ref{sec:scalar} & $\widetilde G=2G$ & determinant $331776\,abcd=16\cdot144^2abcd$\\
+kernel $T$ of Section~\ref{sec:unbounded} & metric $\operatorname{diag}(a,b,c)$ on $T\subset\Z^3$ & determinant $144^2abc$\\
+\bottomrule
+\end{tabular}
+\end{center}
+In Section~\ref{sec:unbounded} the dual of the kernel is written with numerators in units of $1/12$, and, under the hypothesis of
+Lemma~\ref{unb:lem-dualmin}, the shortest dual vector of $L_\epsilon(w)$ has norm $1/d$.
+\end{remark}
+
+\section{Unbounded ratios}\label{sec:unbounded}
+\subsection{Kernel recovery when the last ratio is large}
+Write $w'=(a,b,c)$, $Q_{w'}(k)=ak_1^2+bk_2^2+ck_3^2$ and
+\[
+ T=\{k\in(2\Z)^3:\ k_1\equiv k_2\equiv k_3\pmod 6,\ k_1+k_2+k_3\equiv0\pmod{12}\},
+\]
+a sublattice of index $144$ in $\Z^3$ with basis $(-4,2,2)$, $(2,-4,2)$, $(4,4,4)$; in the metric $Q_{w'}$ its
+determinant is $144^2abc$. Put $\eta_\epsilon=(3,-\epsilon,\epsilon)$.
+
+\begin{lemma}[coordinates for the fourth axis \dep{C:height}]\label{unb:lem-axis4}
+After the coordinate signs $(-\epsilon,-\epsilon,\epsilon,1)$,
+\[
+ L_\epsilon(w)=\{(u+n\eta_\epsilon,\ n):\ u\in T,\ n\in\Z\}
+\]
+with the metric $Q_{w'}\oplus d$. Every vector of $T+\eta_\epsilon$ has odd coordinates, exactly one of them divisible
+by $3$, so for $a\le b\le c$ the least norm on $T+\eta_\epsilon$ is $m=9a+b+c$.
+\end{lemma}
+
+\begin{proof}
+The four vectors $(k,0)$, $k$ in the basis of $T$, and $(\eta_\epsilon,1)$ become members after the signs: membership is
+the congruence $xB_\epsilon^{\mathsf T}\equiv0\pmod{12}$. They generate a lattice of index $144=|\det B_\epsilon|$, hence all
+of $L_\epsilon$. The residue statement is checked on $T+\eta_\epsilon$ modulo $12$. The least norm puts $\pm3$ on the
+smallest weight.
+\end{proof}
+
+\begin{lemma}[the shortest dual vector]\label{unb:lem-dualmin}
+If $d>\min\{48c,\max(4c,144b)\}$, the shortest nonzero vectors of $L_\epsilon(w)^\#$ are $\pm\varphi_0$ with
+$\varphi_0=(0,0,0,1/d)$ in the coordinates of Lemma~\ref{unb:lem-axis4}, and $|\varphi_0|^2=1/d$.
+\end{lemma}
+
+\begin{proof}
+Let $y=(y_h,y_4)\in L_\epsilon(w)^\#$. Pairing with $(k,0)$, $k\in T$, shows that $y_h$ lies in the dual $T^\#$ of $T$ in
+the metric $Q_{w'}$. That dual is $\{(n_1/12a,\,n_2/12b,\,n_3/12c):n\in N\}$, where $N=\{n\in\Z^3:n_1\equiv
+n_2\equiv n_3\pmod 2,\ n_1+n_2+n_3\equiv0\pmod3\}$ is the dual of $T$ for the standard pairing scaled by $12$, and
+$|y_h|^2=(n_1^2/a+n_2^2/b+n_3^2/c)/144$. No nonzero $n\in N$ has $n_1^2+n_2^2+n_3^2\in\{1,2\}$. So $y_h\ne0$ gives
+$|y|^2\ge3/(144c)=1/(48c)$. If moreover $n_1=n_2=0$, then $6\mid n_3$ and $|y|^2\ge36/(144c)=1/(4c)$; otherwise
+$|y|^2\ge1/(144b)$. If $y_h=0$, pairing with $(\eta_\epsilon,1)$ gives $dy_4\in\Z$ and $|y|^2=k^2/d$ with $k\in\Z$.
+Hence every dual vector other than $0,\pm\varphi_0$ has norm at least $\min\{4/d,\ 1/\min(48c,\max(4c,144b))\}>1/d$.
+\end{proof}
+
+\begin{proposition}[kernel recovery \dep{T3}]\label{unb:prop-kernel}
+Let $\Lambda$ be a rival of $L_\epsilon(w)$. Suppose
+\[
+ \text{(i)}\ \ d>\min\{48c,\max(4c,144b)\}\qquad\text{and}\qquad\text{(ii)}\ \ d>3\,s_3(T),
+\]
+where $s_3(T)$ is the third successive squared minimum of $T$ in the metric $Q_{w'}$. Then $\Lambda$ has a primitive
+dual vector $\varphi$ with $|\varphi|^2=1/d$, and the saturated sublattice $K'=\{v\in\Lambda:\langle\varphi,v\rangle=0\}$
+of rank three is isometric to $T$.
+\end{proposition}
+
+\begin{proof}
+By Lemma~\ref{unb:lem-poisson}, $\Lambda$ has rank $4$, determinant $144^2abcd$ and the dual spectrum of $L_\epsilon(w)$.
+By Lemma~\ref{unb:lem-dualmin} the least norm of $\Lambda^\#$ is $1/d$; let $\varphi$ attain it. A shortest vector is
+primitive, so $v\mapsto\langle\varphi,v\rangle$ maps $\Lambda$ onto $\Z$, and $K'$ is saturated of rank three with
+$\operatorname{covol}\Lambda=\operatorname{covol}K'/|\varphi|$. Hence
+\[
+ \det K'=\det\Lambda\cdot|\varphi|^2=144^2abcd/d=144^2abc=\det T .
+\]
+A vector $v\in\Lambda\setminus K'$ has $|\langle\varphi,v\rangle|\ge1$, so $|v|^2\ge1/|\varphi|^2=d$ by the Cauchy--Schwarz
+inequality. A vector $(u+n\eta_\epsilon,n)$ of $L_\epsilon(w)$ with $n\ne0$ has norm at least $n^2d\ge d$. So for every
+$t<d$ the numbers of vectors of norm $t$ in $K'$ and in $T$ are those of $\Lambda$ and of $L_\epsilon(w)$, which are equal.
+Thus the lists of $T$ and $K'$ first differ, if at all, at a value $\ge d>3s_3(T)$: they agree \emph{through} $3s_3(T)$,
+where $s_3$ belongs to the reference lattice $T$. Both are positive definite real lattices of rank three with equal
+determinants. By \cite[Theorem~1(1)]{T3} they are isometric.
+\end{proof}
+
+\begin{remark}[the ternary premise]\label{unb:rem-ternary}
+The result used is \cite[Theorem~1(1)]{T3} in its equal-covolume form: for positive definite real lattices $L_0,M$ of
+rank three with $\det L_0=\det M$, agreement of the lists through $3c$, where $c$ is the third squared minimum of $L_0$, forces
+$L_0\cong M$. It is a computer-assisted theorem in a preprint by the same author, with no external referee report; its
+proof does not use \cite{Sch}. A bound of this kind is due to Schiemann. In \cite[Theorem~4.5, p.~516]{Sch} the
+cutoff for equal determinants is a minimum of seven linear forms in the successive minima, the last of which is
+$3s_3$. Just before that theorem Schiemann writes that ``the conditions involving the determinants were checked by a
+heuristic decision procedure''. Neither premise is proved in this paper. Three points of the application need care.
+\begin{enumerate}
+\item The reference is the model kernel $T$, whose minima are known; nothing is assumed about $s_3(K')$.
+\item The agreement is closed through $3s_3(T)$ because (ii) is strict. If $d=3s_3(T)$ the lists are known only below
+$3s_3(T)$, which the cited theorem does not cover.
+\item The determinant-free cutoffs do not suffice for the caps of Proposition~\ref{unb:prop-caps}. The term
+$\tfrac72s_3$ (\cite[Theorem~4.4]{Sch}, \cite[Theorem~1(1)]{T3}) multiplies every cap by $7/6$. The full bound of
+\cite[Theorem~4.4]{Sch} fails at $w'=(1,1,12)$: there $s(T)=(68,68,72)$, and that bound equals
+$\tfrac{121}{6}c>18c$.
+\end{enumerate}
+\end{remark}
+
+\subsection{The caps}
+\begin{proposition}[caps \dep{C:cover}]\label{unb:prop-caps}
+For each row of the table below, if $B\ge B_0$, $A\ge A_0$ and $S>\kappa$, then conditions (i) and (ii) of
+Proposition~\ref{unb:prop-kernel} hold and $3d>38c$. By Proposition~\ref{unb:prop-transport} the same holds with $A$
+and $S$ exchanged, for the dual rival.
+\begin{center}\small
+\begin{tabular}{@{}cccclc@{}}
+\toprule
+rule & $B_0$ & $A_0$ & $\kappa$ & third vector of $T$ (norm) & $3s_3(T)=\kappa c$ attained at $w'$\\\midrule
+C144 & $1$ & $1$ & $144$ & $(4,4,4)$: $16(a+b+c)$ & $(1,1,1)$\\
+C62 & $1$ & $8$ & $62$ & $(12,0,0)$: $144a$ & none\\
+C48 & $9/2$ & $1$ & $48$ & $(6,6,0)$: $36(a+b)$ & $(1,1,9/2)$\\
+C36 & $6$ & $1$ & $36$ & $(6,6,0)$ & $(1,1,6)$\\
+C24 & $9$ & $1$ & $24$ & $(6,6,0)$ & $(1,1,9)$\\
+C18 & $12$ & $1$ & $18$ & $(6,6,0)$ & $(1,1,12)$\\
+C14 & $36$ & $1$ & $14$ & $(6,6,0)$ & none\\
+\bottomrule
+\end{tabular}
+\end{center}
+\end{proposition}
+
+\begin{proof}
+In each row the vectors $(-4,2,2)$, $(2,-4,2)$ and the listed third vector lie in $T$ and are independent
+(determinant $\pm144$). Their norms are $16a+4b+4c$, $4a+16b+4c$ and the listed form, so $s_3(T)$ is at most the
+largest of the three. The conditions $b\ge A_0a$ and $c\ge B_0b$ with $a\ge0$ define a simplicial cone in $(a,b,c)$ with
+extreme rays $(0,0,1)$, $(0,1,B_0)$ and $(1,A_0,A_0B_0)$. Each of the linear inequalities
+\[
+ 3\cdot(\text{norm})\le\kappa c,\qquad 48c\le\kappa c\ \ (\text{rows C144, C62}),\qquad 4c\le\kappa c,\ \
+ 144b\le\kappa c\ \ (\text{other rows})
+\]
+holds at the three rays, hence on the cone. Then $S>\kappa$ gives $d>\kappa c\ge3s_3(T)$, which is (ii), and
+$d>\kappa c\ge\min\{48c,\max(4c,144b)\}$, which is (i). Finally $\kappa\ge14>38/3$ gives $3d>38c$.
+\end{proof}
+
+At the listed points the bound $3s_3(T)\le\kappa c$ is an equality, with the successive minima computed exactly,
+for instance $s(T)=(38,38,72)$ at $w'=(1,1,9/2)$, where $3s_3=216=48c$. There $S\ge\kappa$ would not suffice, and the
+face $S=\kappa$ is left to a closed box (Section~\ref{unb:sec-cover}).
+
+\subsection{The height step}
+\begin{lemma}[translate lemma \dep{C:height}]\label{unb:lem-translate}
+Let $0<a\le b\le c$ and $\delta\in\R^3$. Suppose that for every $t<38c$ the translates $T+\delta$ and $T+\eta_{-1}$
+have the same number of vectors of norm $t$ in the metric $Q_{w'}$. Then some isometry $g$ of $(\R^3,Q_{w'})$ with
+$gT=T$ carries $T+\delta$ onto $T+\eta_\epsilon$ for some $\epsilon=\pm1$.
+\end{lemma}
+
+The two model translates $T+\eta_{\pm1}$ have the same list, so either may be used in the hypothesis. Indeed, by
+Lemma~\ref{unb:lem-axis4}, $\theta_{L_\epsilon(w)}(\tau)=\sum_ne^{-\pi\tau n^2d}\,\theta_{T+n\eta_\epsilon}(\tau)$. By
+Proposition~\ref{prop:flip} the two members have equal series for every $d>0$, and the functions
+$d\mapsto e^{-\pi\tau n^2d}$ with distinct $n^2$ are linearly independent, so the terms with $n^2=1$ agree. The proof is a
+finite computation on closed polyhedral cones in the six variables $(a,b,c,p_1,p_2,p_3)$, $p=2w'\delta$
+(coordinatewise). It treats all real $(a,b,c)$ and $\delta$ at once. We describe what it does and what a reader has
+to check.
+\begin{enumerate}
+\item \emph{Normalization.} Take $\delta$ nearest to $0$ in its translate. Inversion $\delta\mapsto-\delta$ is induced by
+$-I$, which preserves $T$, so we may take $p_1\ge0$. The axial vectors $12e_i$ lie in $T$, and a nearest point therefore
+satisfies $|p_i|\le12w'_i$. A vector $k\in T$ with $|k_i|>12$ is shortened by subtracting $\pm12e_i$, so the nearest-point
+inequalities $\Delta_k=Q_{w'}(k)+p\cdot k\ge0$ need only be imposed for $k\in T\cap[-12,12]^3$. These are weak
+inequalities, and the cone keeps all its faces.
+\item \emph{Minimum.} Equality of the lists forces $Q_{w'}(\delta)=\sum_ip_i^2/(4w'_i)=m=9a+b+c$. The difference is
+convex and homogeneous. When it is $\le0$ at every generator of a cone, a solution lies in a face spanned by generators
+where it vanishes with proportional slopes $p_i/w'_i$ (equality in the Cauchy--Schwarz inequality).
+\item \emph{Comparison.} For fixed $(k_2,k_3)$ the increments along $k_1$ form arithmetic progressions on both sides.
+Progressions that agree as linear forms on the whole cone cancel as entire lines. On the remaining forms the
+computation checks three things on every generator with $a>0$, strictly: some retained form is below the first omitted
+term of every progression; it is below $24(N-10)b$, which bounds the omitted lines ($N=12$, or $18$ if needed); and it
+is below $38c-m$, so the least remaining value is seen by the hypothesis. The least value with a nonzero count
+difference must then cancel, which forces an equality between a positive and a negative minimal form. The cone is cut
+by that equality together with the weak inequalities making the form minimal, and every child has lower dimension.
+\item \emph{Leaves.} A leaf is closed by an integral weight-preserving coordinate permutation with a sign and a
+translation in $T$ carrying $\delta$ to $\pm\eta_\epsilon$ (105 leaves); by an explicit basis of $T$ whose Gram matrix
+and translate agree on every generator (36); by an empty cut (977 comparisons have no child); by a convex reduction
+with no admissible face, where the minimum $m$ cannot be attained; or by the one residual branch below.
+\end{enumerate}
+The computation visits $2{,}825$ cones: $362$ convex reductions, $105$ permutation maps, $36$ basis maps, one residual
+branch, and $2{,}094$ and $227$ comparisons with $N=12$ and $N=18$. Over all comparisons the largest value, over the
+generators, of $(m+f)/c$ for the best retained form $f$ is $531/14<38$.
+
+\emph{The residual branch} is $w'=(1,3,c)$ with $c\ge10$ and $\delta=(3,1,1)$, up to scaling. At third coordinate
+$\pm1$ both translates contain the plane translate $(3,1)+6P$ once. Their other plane translates, $(-1,3)+6P$ and
+$(-5,-1)+6P$, are exchanged by $\tfrac12\bigl(\begin{smallmatrix}1&-3\\-1&-1\end{smallmatrix}\bigr)$, which preserves
+$P$ and the metric $(1,3)$. At third coordinate $\pm3$ a horizontal norm $\le4$ occurs once on the model side and never
+for $T+(3,1,1)$, and layers with $|k_3|\ge5$ start at $25c$. So the lists differ at a value $\le9c+4<38c$. In exact
+arithmetic the first difference is exactly $9c+4$, with one more vector on the model side, for
+$c=3,\dots,40$, $19/2$, $21/2$, $99/10$, $101/10$ and $1000$. For $3\le c<10$ the same translate is excluded by
+ordinary comparison cones. For instance, tracing $(1,3,c;6,6,2c)$ through the regenerated tree at
+$c=3,\tfrac72,4,5,\dots,9,\tfrac{19}{2},\tfrac{99}{10}$ ends only in comparison cones that no child meets. At $c=10$ both
+the residual branch and a comparison cone contain it, and for $c>10$ only the residual branch does.
+
+\begin{remark}[weak and strict inequalities in the height lemma]\label{unb:rem-strict-height}
+The weak inequalities are the cone itself ($0\le a\le b\le c$, $0\le p_1\le12a$, $|p_i|\le12w'_i$), the nearest-point
+conditions $\Delta_k\ge0$, the minimality cuts and the equality cuts. The strict ones are the domination test used to
+discard a form (strict on generators with $a>0$), the three bound tests, the final ratio $531/14<38$, and the
+hypothesis ``below $38c$''. The weak ones must stay weak. At $w'=(1,1,1)$ the model point $\delta=\eta_{-1}=(3,1,-1)$
+and $k=(-2,-2,4)\in T$ give $Q(\eta_{-1})=Q(\eta_{-1}+k)=11$, that is $\Delta_k=0$; in general
+$\Delta_k=8(c-a)$ for this $k$. A strict nearest-point condition would remove this genuine solution, and with it every
+translate with a tied nearest point.
+\end{remark}
+
+\begin{proposition}[height step]\label{unb:prop-height}
+Let $\Lambda$ be a rival of $L_\epsilon(w)$ that contains a saturated sublattice $K'$ of rank three isometric to $T$
+(metric $Q_{w'}$), and suppose $3d\ge38c$. Then $\Lambda$ is isometric to $L_+(w)$ or $L_-(w)$.
+\end{proposition}
+
+\begin{proof}
+Let $\varphi$ be the primitive dual vector vanishing on $K'$. Then $|\varphi|^2=\det K'/\det\Lambda=1/d$, so the layers
+$\langle\varphi,\cdot\rangle=n$ lie at height $|n|\sqrt d$ above $K'\otimes\R$. Choose $v_1$ with
+$\langle\varphi,v_1\rangle=1$ and write its component in $K'\otimes\R$ as $\delta'$. The vectors of layer $n$ have norms
+$n^2d+|u+n\delta'|^2$ with $u\in K'$, and in $L_\epsilon(w)$ the same holds with $T$ and $\eta_\epsilon$. Layer $0$ is $K'$
+in $\Lambda$ and $T$ in $L_\epsilon(w)$, and these have the same list. Layers $\pm1$ have equal lists by negation, and
+layers with $|n|\ge2$ contain no norm below $4d$. So for every horizontal value $t<3d$ the translates $K'+\delta'$ and
+$T+\eta_\epsilon$ have the same number of vectors of norm $t$, and $3d\ge38c$ covers all $t<38c$. Transport $\delta'$ to
+$\delta\in\R^3$ by an isometry $\psi\colon(\R^3,Q_{w'})\to K'\otimes\R$ with $\psi(T)=K'$. Lemma~\ref{unb:lem-translate}
+gives $g$ with $g(T+\delta)=T+\eta_{\epsilon'}$. Then $u+nv_1\mapsto(g\psi^{-1}(u+n\delta'),n)$ is an isometry of
+$\Lambda$ onto $L_{\epsilon'}(w)$ in the coordinates of Lemma~\ref{unb:lem-axis4}.
+\end{proof}
+
+The hypothesis $3d\ge38c$ may be an equality, because the conclusion uses only values strictly below $3d$: a vector of
+layer $2$ can have norm exactly $4d$. Inside the boxes the same proposition is applied to a kernel placed by the
+reconstruction of Section~\ref{sec:boxes}, whenever $3d\ge38c$. At an unbounded end the kernel comes from
+Proposition~\ref{unb:prop-kernel}.
+
+\begin{corollary}[large $S$ or large $A$]\label{unb:cor-height}
+If one of the cap rules of Proposition~\ref{unb:prop-caps} applies to $(A,B,S)$, or to $(S,B,A)$, then every rival of
+$L_+(w)$ is isometric to $L_+(w)$ or $L_-(w)$.
+\end{corollary}
+
+\begin{proof}
+For $(A,B,S)$ combine Propositions~\ref{unb:prop-caps}, \ref{unb:prop-kernel} and \ref{unb:prop-height}. For $(S,B,A)$
+apply them at $w^\ast$ and transport back with Proposition~\ref{unb:prop-transport}.
+\end{proof}
+
+\subsection{A large middle ratio}
+Write $P(u,v)=\{(x,y)\in\Z^2:x\equiv y\pmod2\}$ with the metric $ux^2+vy^2$, and $p=(1,1)$, $q=(1,-1)$.
+
+\begin{theorem}[middle ratio \dep{C:middle}]\label{unb:thm-middle}
+Let $1\le A,S\le14$. If $B>36$ and $\max(A,S)\ge2$, or $B>108$ and $\max(A,S)<2$, then every rival of $L_+(w)$ is
+isometric to $L_+(w)$ or to $L_-(w)$.
+\end{theorem}
+
+\begin{lemma}[coordinates for the last two axes]\label{unb:lem-axis34}
+The kernel of the projection of $L_\epsilon(w)$ to the last two coordinates is $K=6P(a,b)$, and the image is
+$J=P(c,d)$. Moreover $L_\epsilon(w)=K+\Z(\phi_\epsilon(p),p)+\Z(\phi_\epsilon(q),q)$ with
+\[
+ \phi_+(p)=(-3,1),\quad\phi_+(q)=(1,3),\qquad \phi_-(p)=(3,1),\quad\phi_-(q)=(1,-3).
+\]
+\end{lemma}
+
+\begin{proof}
+The vectors $(6,6,0,0)$, $(6,-6,0,0)$, $(\phi_\epsilon(p),1,1)$, $(\phi_\epsilon(q),1,-1)$ satisfy the membership
+congruence and generate a lattice of index $144$. The kernel and the image are read off the $144$ residues modulo
+$12$.
+\end{proof}
+
+Every rival is therefore compared with lattices $K+\Z(u,p)+\Z(v,q)$, $u,v\in\R^2$, in the metric
+$\operatorname{diag}(a,b)\oplus\operatorname{diag}(c,d)$, once the two planes are recognized.
+
+\begin{lemma}[plane recognition]\label{unb:lem-planes}
+Put $r=36(a+b)$ and $s=(1/c+1/d)/4$, and suppose $rs<1$ and $r<d$. Then every rival $\Lambda$ of $L_\epsilon(w)$ is
+isometric to $K+\Z(u,p)+\Z(v,q)$ for some $u,v\in\R^2$.
+\end{lemma}
+
+\begin{proof}
+$P(u,v)$ with $u\le v$ has first two successive squared minima $\min(4u,u+v)$ and $u+v$. Hence $r$ is the larger of
+the first two successive minima of $K$, and $s$ is the larger of those of $J^\#=P(1/4d,1/4c)$. In $L_\epsilon(w)$
+every vector outside $K$ has a nonzero integral pairing with one of two independent vectors of $J^\#$ of norm
+$\le s$, so its norm is at least $1/s>r$. Dually, every vector of $L_\epsilon(w)^\#$ outside $J^\#$ has norm at least
+$1/r$. The first two successive minima of a lattice can be read from its list: the minimum, and then the least value
+left after deleting the multiples $\pm ku$ ($k\ge1$) of one shortest vector $u$. So $\Lambda$ has independent vectors $u_1,u_2$ of norms
+$\le r$, and $\Lambda^\#$ has independent vectors $y_1,y_2$ of norms $\le s$. Then $|\langle u_i,y_j\rangle|\le\sqrt{rs}<1$,
+so $\langle u_i,y_j\rangle=0$, and the planes $U=\langle u_1,u_2\rangle$ and $Y=\langle y_1,y_2\rangle$ are
+perpendicular and complementary. A vector of $\Lambda$ off $U$ pairs nontrivially with $y_1$ or $y_2$, so it has norm at
+least $1/s$; likewise for $\Lambda^\#$ off $Y$ with $1/r$. Hence $K'=\Lambda\cap U$ has the list of $K$ below $1/s$, and
+$H'=\Lambda^\#\cap Y$ has the list of $J^\#$ below $1/r$.
+
+A binary lattice is determined by its first two successive minima and its determinant. Moreover $P(u,v)$ is determined
+by its list through $\max(4u,u+v)$. If $v\ge3u$, the four vectors of norm $u+v$ off the shortest line force the
+inner product $u_1/2$, because twice the height of a vector off the line has norm at least $4v\ge3(u+v)$. If
+$v<3u$, the next norm after $u+v$ is $4u$, which gives the inner product in the same way. The list of $J^\#$ through
+$\max(1/d,s)$ lies below $1/r$, because $s<1/r$ and $1/d<1/r$. So $H'\cong J^\#$, and the projection of $\Lambda$ to
+$Y$, which is dual to $H'$, is isometric to $J$. Then $\det K'=\det\Lambda\cdot\det H'=\det L\cdot\det J^\#=\det K$, and
+$K'$, whose first two minima are $\le r<1/s$, is isometric to $K$. The lattice $\Lambda$ is the preimage of its projection
+to $Y$, so it is determined by $K'$, the projection and the two horizontal translates above $p$ and $q$.
+\end{proof}
+
+In the ranges of the theorem these hypotheses hold after the transport of Proposition~\ref{unb:prop-transport}. In the
+first range we may assume $S\ge2$. With $a=1$, $b=A$, $c=AB$ and $d=ABS$,
+\[
+ \frac rd=\frac{36(1+A)}{ABS}\le\frac{36}{B}<1,\qquad rs=\frac{9(1+A)(1+1/S)}{AB}\le\frac{27}{B}<1 .
+\]
+In the second range $r/d\le72/B<1$ and $rs\le36/B<1$. The bound for $r/d$ is attained at $(A,B,S)=(1,36,2)$, the
+weights $(1,1,36,72)$, where $r=d$; there the argument fails, so the face $B=36$ is left to box~6.
+
+\paragraph{The finite part.}
+It remains to find all pairs $(u,v)$ modulo $K$ whose lattice has the spectrum of $L_\epsilon(w)$. The charges
+$\pm p,\pm q,\pm(p+q)$ cost $c+d$, $c+d$ and $4c$. Every other charge costs at least $\min\{4d,16c,9c+d,c+9d\}$. Put
+$e=3c-d$ and compare the translates above $p,q,p+q$ through horizontal norm $108b$, in four ways according to $e$:
+\begin{itemize}
+\item if $e>108b$ (\emph{top}), the translates above $p$ and $q$ together;
+\item if $e<-108b$ (\emph{dual}), first the translate above $p+q$ alone, then $p$ and $q$;
+\item if $0\le e\le108b$ (\emph{pos}) or $-108b\le e\le0$ (\emph{neg}), all three, with offsets $(0,0,|e|)$ or $(|e|,|e|,0)$
+after subtracting the smaller cost.
+\end{itemize}
+All other charges stay above the horizon in each case: for example $16c-\max(c+d,4c)\ge12c-108b>108b$ when
+$|e|\le108b$ and $B>18$. A nearest point $(x,y)$ of a translate, after coordinate signs, satisfies $0\le x,y\le6$,
+$ax+by\le3(a+b)$ and $ax^2+by^2\le36b$. The largest value of $ax^2+by^2$ on that polygon is $9b(1+a/b)^2\le36b$,
+attained at the vertices $(0,3+3a/b)$ and $(6,3-3a/b)$.
+With $X=24ax$, $Y=24by$ and the least total value $t$, the points $(x-6,y-6)$ and $(x\mp6,y\pm6)$ give the two
+values $h=H-(X+Y)/2$ and $j=H-|X-Y|/2$, where $H=t+36(a+b)$; both lie inside the horizon. So
+$\{X,Y\}=\{2H-h-j,\ j-h\}$ is determined by three values of the model's list. The horizon $108b$ plus the largest offset
+is at most $216b$. With $A\le14$ it confines the coordinates to $|x+i|<55$ and $|y+j'|<15$, with $(i,j')\in6P$.
+These are linear conditions in $(a,b,|e|)$ on closed cones, apart from the convex condition $X^2/a+Y^2/b=576(t-o)$ on
+the nearest distance, which is treated as in the height lemma.
+
+The computation lists every possible triple of centres: $9$ lists for \emph{dual}, $21$ for \emph{top}, $1{,}186$ for
+\emph{pos} and $1{,}441$ for \emph{neg}. It then requires a common isometry of $K$, applied to both translates, carrying
+them to a printed pair, up to the automorphisms of $J$. The isometries of $K=6P(a,b)$ are the coordinate signs, the
+exchange of coordinates when $A=1$, and the order-12 group generated with
+$(x,y)\mapsto((x+3y)/2,(x-y)/2)$ when $A=3$. These are all of them, because the rhombic basis $p,q$ of $P(a,b)$ has
+$|\cos\angle(p,q)|=(b-a)/(a+b)$, and a rhombic lattice has extra automorphisms only when it is square ($A=1$) or
+hexagonal ($A=3$). The same holds for $J=P(c,d)$: at $S=3$ the charges $p,q,-p-q$ have equal norms $4c$ and are
+permuted by $\operatorname{Aut}(J)$, so all their permutations are allowed. With these symmetries $7$, $104$, $17{,}520$
+and $21{,}280$ tests are passed, with multiplicity. The tests rejected for lack of a common map are a wrong sum of
+the three centres ($17{,}808$ choices for \emph{pos} and $21{,}504$ for \emph{neg}) or, in the two-translate test,
+a short vector in the implied third translate ($128$ choices) or the eight square cases at $A=1$. The orientation
+convention excludes $2$, $6$, $164$ and $181$ lists. These are the lists with $A=3$ on the whole cone outside the face
+$e=0$; by Proposition~\ref{unb:prop-transport} such a point is treated in the other orientation, where $S=3$ and
+the same range applies.
+
+\begin{remark}[what is read and what is regenerated]\label{unb:rem-middle-files}
+The gluing check reads the four lists of centres from files. A separate program regenerates them from the
+inequalities above and compares them byte for byte. Both were run.
+As a control that does not use the lists, a separate program reconstructed every rival at eight rational points
+directly from the spectrum, with all four regimes, $A=1$, $A=3$, $S=3$ and the second range among them. At each point it
+enumerated the centres from triples $(t,h,j)$ of model values and every sign choice of both centres, compared the full
+lattice lists through $\max(c+d,4c)+108b$, and tested the survivors with automorphism groups computed from the Gram
+matrices. Every survivor is isometric to a printed member. Without the extra automorphisms of $J$ at $S=3$, $60$ and
+$32$ survivors at $w=(1,3,120,360)$ and $(1,2,80,240)$ would have remained unmatched. A missed symmetry therefore shows
+up as an unmatched survivor, never as a false conclusion.
+\end{remark}
+
+\subsection{No gap between the unbounded ranges and the boxes}\label{unb:sec-cover}
+\begin{theorem}[the cover \dep{C:cover}]\label{unb:thm-cover}
+Every point $(A,B,S)$ of $[1,\infty)^3$ satisfies at least one of the following:
+\begin{enumerate}
+\item a cap rule of Proposition~\ref{unb:prop-caps} applies to $(A,B,S)$ or to $(S,B,A)$;
+\item the hypotheses of Theorem~\ref{unb:thm-middle} hold;
+\item $(A,B,S)$ or $(S,B,A)$ lies in one of the seven closed boxes of Table~\ref{tab:boxes}.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+\emph{$B\ge36$.} If $S>14$ or $A>14$, rule C14 applies directly or to $(S,B,A)$. Otherwise $A,S\le14$. If $B>36$ and
+$\max(A,S)\ge2$, the first range of Theorem~\ref{unb:thm-middle} applies. If $B>108$ and $\max(A,S)<2$, the second
+applies. What remains is $B=36$, which lies in box~6 since $A,S\le14\le18$, or $36<B\le108$ with $\max(A,S)<2$, which
+lies in box~7.
+
+\emph{$12\le B<36$, $9\le B<12$, $6\le B<9$, $9/2\le B<6$.} If $S$ or $A$ exceeds $18$, $24$, $36$ or $48$
+respectively, rule C18, C24, C36 or C48 applies, directly or to the transposed point. Otherwise the point lies in
+box~6, 5, 4 or~3.
+
+\emph{$1\le B<9/2$.} If $S>144$ or $A>144$, rule C144 applies. Otherwise $A,S\le144$. If $\min(A,S)\le8$, transpose
+if necessary so that $A\le8$; the point then lies in box~1, because $B<9/2\le5$. Otherwise $A,S>8$. Then $S>62$ gives
+rule C62 (with $A\ge8$), and $A>62$ gives C62 for $(S,B,A)$. Otherwise $8<A,S\le62$, which is box~2.
+\end{proof}
+
+Together with Corollary~\ref{unb:cor-height}, Theorem~\ref{unb:thm-middle} and Proposition~\ref{unb:prop-transport}
+this reduces Theorem~\ref{thm:A} to the seven closed boxes, which Section~\ref{sec:boxes} treats.
+
+The proof uses only the stated inequalities, and the program \texttt{boundary.py} repeats it exactly. It cuts each
+coordinate at the breakpoints $\{1,2,8,14,18,24,36,48,62,144\}$ for $A$ and $S$ and $\{1,9/2,5,6,9,12,36,108\}$ for $B$,
+and at the open intervals between them. This gives $20\cdot16\cdot20=6{,}400$ product cells. Every covering set is
+a union of products of intervals with ends at breakpoints, with the stated closed or open ends, so it either contains
+a cell or misses it. The program asserts that each cell is covered. It also checks the certificates of
+Proposition~\ref{unb:prop-caps} at the extreme rays, and it records where a certificate attains equality.
+
+\begin{remark}[the strict faces]\label{unb:rem-faces}
+Where a covering statement needs a strict inequality, the face where it fails lies in a closed box:
+\begin{center}\footnotesize\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}lll@{}}
+\toprule
+face & strict condition that fails there & closed box containing the face\\\midrule
+$S=144$, $B<9/2$ & C144 needs $S>144$; equality $3s_3=144c$ at $w'=(1,1,1)$ & box 1\\
+$S=62$, $A\ge8$, $B<9/2$ & C62 needs $S>62$ & box 2\\
+$S=48$, $9/2\le B<6$ & C48; equality at $(1,1,9/2)$ & box 3\\
+$S=36$, $6\le B<9$ & C36; equality at $(1,1,6)$ & box 4\\
+$S=24$, $9\le B<12$ & C24; equality at $(1,1,9)$ & box 5\\
+$S=18$, $12\le B\le36$ & C18; equality at $(1,1,12)$ & box 6\\
+$B=36$ & middle ratio needs $B>36$; $r=d$ at $w=(1,1,36,72)$ & box 6\\
+$B=108$, $\max(A,S)<2$ & second range stated for $B>108$ & box 7\\
+\bottomrule
+\end{tabular}
+\end{center}
+The same holds after transposition. At $S=14$, $B\ge36$ the first range of the middle-ratio theorem applies, since
+$S\le14$ there is a weak condition. Equal weights ($A=1$, $B=1$ or $S=1$) are faces of the closed boxes and of the cap
+cones. The middle-ratio theorem allows $A=1$ and $S=1$, and it never meets $B=1$.
+\end{remark}
+
+Two errors of this kind are caught by the program. Opening box~7 at $B=108$ leaves exactly the four cells with
+$A,S\in\{1\}\cup(1,2)$ at $B=108$ uncovered. Using rule C48 with $S\ge48$ fails the assertion that a certificate
+attaining equality, here at $(1,1,9/2)$ with the vector $(6,6,0)$, carries a strict sign. Opening box~6 at $B=36$, or
+claiming the middle-ratio theorem at $B=36$, is caught in the same two ways.
+
+\section{Inside the seven boxes}\label{sec:boxes}
+After Section~\ref{sec:unbounded} and a possible duality, a rival that is not isometric to a listed class would have
+weights in one of seven closed boxes of ratios $A=b/a$, $B=c/b$, $S=d/c$. This section proves that inside each box
+the list is complete, by a finite computation that treats all real weights of the box at once.
+
+\subsection{The seven boxes}
+\begin{table}[!ht]
+\centering\small
+\caption{The seven closed boxes. Row 1 or 2 is used after the possible duality of Section~\ref{sec:transport}; the
+overlaps are intentional. The last column counts the rays on which the computation restarts a scalar search
+(Section~\ref{sec:scalar}); these are counts of algorithm branches.}\label{tab:boxes}
+\begin{tabular}{@{}crrrr@{}}
+\toprule
+box & $A$ & $B$ & $S$ & scalar restarts\\\midrule
+1 & $[1,8]$ & $[1,5]$ & $[1,144]$ & 1{,}280{,}835\\
+2 & $[8,62]$ & $[1,5]$ & $[8,62]$ & 193{,}220\\
+3 & $[1,48]$ & $[9/2,6]$ & $[1,48]$ & 422{,}085\\
+4 & $[1,36]$ & $[6,9]$ & $[1,36]$ & 721{,}327\\
+5 & $[1,24]$ & $[9,12]$ & $[1,24]$ & 392{,}952\\
+6 & $[1,18]$ & $[12,36]$ & $[1,18]$ & 634{,}091\\
+7 & $[1,2]$ & $[1,108]$ & $[1,2]$ & 172{,}432\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Each box describes a closed convex cone of weight vectors $w=(a,b,c,d)$, generated by the weight vectors of its eight
+corners. For example, in the section $a=1$ each of $b,c,d$ is a multiaffine function of the three ratios and therefore
+interpolates between its corner values. Every nonzero weight vector of these cones has positive entries, so every
+nonzero point gives a positive definite metric.
+
+\subsection{A hand check of the first step}\label{sec:firstcheck}
+There is a short way to see why the search must retain ties. In the original scale of $G_\epsilon$ take
+$0<a\le b\le c\le d$. The smallest positive norm is the least of the four entries in the middle column below.
+For every entry attaining that minimum, add its contribution in the last column. This counts vectors of both signs.
+Write $m_j$ for the number of occurrences of $a$ among the first $j$ weights.
+\begin{center}
+\begin{tabular}{@{}lrr@{}}
+\toprule
+absolute coordinates up to permutation & least norm & contribution\\\midrule
+$(3,1,1,1)$ & $9a+b+c+d$ & $2m_4$\\
+$(4,2,2,0)$ & $16a+4b+4c$ & $2m_3$\\
+$(6,6,0,0)$ & $36(a+b)$ & $4$\\
+$(12,0,0,0)$ & $144a$ & $2$\\\bottomrule
+\end{tabular}
+\end{center}
+For example, $(1,3,29,103)$ lies in box~5. All four entries are $144$ and there are ten shortest vectors.
+
+\begin{proof}
+The coordinates of any vector have the same parity. Modulo $3$ the row space has dimension two, since it
+is self-orthogonal and every two columns are independent by the corresponding principal minor. Thus its
+projection onto any two coordinates is bijective. The four coordinate kernels are the four different lines
+in a plane over $\mathbb F_3$. Every vector therefore has a coordinate divisible by $3$, and two zero
+coordinates modulo $3$ force all four to vanish modulo $3$.
+
+An odd vector consequently costs at least the first entry. Those with the indicated absolute coordinates
+are precisely the signed rows, since the ordinary sum of squares of $x=zB_\epsilon$ equals $12\sum z_i^2$.
+An even vector with three nonzero coordinates cannot have all three of magnitude $2$, since that would
+also require a signed row. With four nonzero coordinates at least one magnitude is at least $6$.
+Thus in either case it costs at least the second entry, with equality possible only for the indicated pattern.
+Its ordinary sum of squares is $24$, so there are $24$ such vectors, obtained from two distinct signed rows
+by addition. All $12$ placements of the $4$ and $0$ occur equally often by Lemma~\ref{lem:perm}.
+If this entry attains the overall minimum then $d>c$, by comparison with the first entry.
+
+With two nonzero coordinates both magnitudes are multiples of $6$. The four signs of $(6,6)$ all work
+on any two positions by the modular membership test. A minimum from this row requires $c>b$ by comparison
+with the second entry. On a single axis the membership test requires a multiple of $12$, and if this last
+entry is minimal then $b\ge3a$. Assigning the largest squares to the lightest weights now gives the table.
+\end{proof}
+
+\subsection{The basis lemma}
+\begin{lemma}[basis lemma]\label{lem:basis}
+Let $\Lambda$ be a lattice of rank four. Choose $v_1$ shortest in $\Lambda\setminus\{0\}$ and $v_{k+1}$ shortest in
+$\Lambda$ outside $\operatorname{span}(v_1,\dots,v_k)$, and write $n_k=|v_k|^2$, so that $n_1\le n_2\le n_3\le n_4$.
+\begin{enumerate}
+\item For $k\le3$ the vectors $v_1,\dots,v_k$ form a basis of $\Lambda\cap\operatorname{span}(v_1,\dots,v_k)$.
+\item The vector $v_4$ can be chosen among the shortest vectors outside $\operatorname{span}(v_1,v_2,v_3)$ so that
+$v_1,\dots,v_4$ is a basis of $\Lambda$.
+\item If $L$ is a lattice with the same length spectrum as $\Lambda$ and $y_1,\dots,y_k\in L$ ($k\le3$) have the Gram
+matrix of $v_1,\dots,v_k$, then $y_1,\dots,y_k$ (independent, since their Gram matrix is nonsingular) form a basis
+of $L\cap\operatorname{span}(y_1,\dots,y_k)$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+For parts 1 and 2 let $k$ be the first index at which $\Lambda_k=\Z v_1+\dots+\Z v_k$ misses a point $y=\sum_i c_iv_i$ of
+$\Lambda$ in its span, reduced so that $0\le c_i<1$. Since $\Lambda_{k-1}$ is saturated, $c_k\notin\Z$. Round each
+$c_i$ independently to $\varepsilon_i=1$ with probability $c_i$ and to $\varepsilon_i=0$ otherwise, and put
+$e=y-\sum_i\varepsilon_iv_i$. Every outcome $e$ lies in $\Lambda$ and has $v_k$-coefficient $c_k$ or $c_k-1$, so it lies
+outside $\operatorname{span}(v_1,\dots,v_{k-1})$ and $|e|^2\ge n_k$. But the expectation is
+$\sum_ic_i(1-c_i)n_i\le\frac14\sum_{i\le k}n_i\le\frac k4n_k$, which is smaller than $n_k$ for $k\le3$. For $k=4$ take
+$v_4$ with $[\Lambda:\Lambda_4]$ minimal. If this index exceeds one, equality holds throughout: every $c_i=\frac12$,
+every $n_i=n_4$ and every outcome has norm $n_4$; then $e=(\pm v_1\pm v_2\pm v_3+v_4)/2$ is again a shortest vector outside
+$\operatorname{span}(v_1,v_2,v_3)$, and replacing $v_4$ by $e$ halves the index, a contradiction.
+
+For part 3 suppose $y=\sum_ic_iy_i\in L$ is a point of the span not in $\Z y_1+\dots+\Z y_k$, at the first such index
+$j\le k$, and round as above. The outcomes are vectors of $L$ outside $\operatorname{span}(y_1,\dots,y_{j-1})$ of
+expected norm strictly below $n_j$. But every vector of $L$ of norm below $n_j$ lies in
+$\Z y_1+\dots+\Z y_{j-1}$: by the choice of $v_j$ and part 1 the vectors of $\Lambda$ of norm below $n_j$ are exactly
+the vectors of $\Lambda_{j-1}$ of norm below $n_j$, the sublattices $\Lambda_{j-1}$ and $\Z y_1+\dots+\Z y_{j-1}$ have the same Gram
+matrix, and $L$ and $\Lambda$ have the same number of vectors of each norm. This contradiction proves part 3.
+\end{proof}
+
+\paragraph{The finite search for an arbitrary rival.}
+Fix $w$, $L=L_+(w)$ and a rival $\Lambda$ with a greedy basis $v_1,\dots,v_4$ as in Lemma~\ref{lem:basis}, $n_k=|v_k|^2$.
+For $0\le k\le3$ put $U_k=\operatorname{span}_{\R}(v_1,\ldots,v_k)$, $\Lambda_k=\mathbb Zv_1+\dots+\mathbb Zv_k$
+(with both spaces $\{0\}$ at $k=0$) and $R(m)=N_L(m)-N_{\Lambda_k}(m)$. Because $\Lambda_k$ is a
+sublattice of $\Lambda$, because every vector of norm $<n_{k+1}$ lies in $\Lambda\cap U_k=\Lambda_k$ (saturation), and
+because $N_\Lambda=N_L$,
+\begin{gather*}
+ \text{(R1)}\ R(m)\ge0\ \text{for all }m,\qquad \text{(R2)}\ n_{k+1}=\min\{m:R(m)>0\},\\
+ \text{(R3)}\ N_{\mathbb Z^4,\,G}=N_L\ \text{for the full Gram }G .
+\end{gather*}
+The vectors $v_{k+1}\pm v_i$ ($i\le k$) lie outside $U_k$, so their norms $f_i\le g_i$ are values with $R>0$, and the
+parallelogram law and the choice of $v_{k+1}$ give
+\[
+ n_{k+1}\le f_i\le n_{k+1}+n_i\le g_i=2(n_{k+1}+n_i)-f_i\le n_{k+1}+2n_i ,\qquad
+ 2\langle v_{k+1},v_i\rangle=\pm(n_{k+1}+n_i-f_i).
+\]
+Finally $|v_{k+1}+\sum_{i\le k}c_iv_i|^2\ge n_{k+1}$ for every $c\in\{-1,0,1\}^k$. These are the only properties of
+$\Lambda$ that the search uses: no frame, marking, rational Gram or neighbour of $\Lambda$ enters.
+
+\begin{remark}[forms, cells and ties]\label{lf:cells}
+The model norms and the successive choices of norms and \emph{doubled} inner products above are
+values of integer linear forms in $w$. A model vector $y$ gives
+$w\mapsto\sum_iw_iy_i^2$, a rival vector $x\in\mathbb Z^k$ gives $\tfrac12x^{\mathsf T}\widetilde Gx$ with $\widetilde G$ the doubled Gram of
+$v_1,\dots,v_k$. Its diagonal entries are twice integer forms and its off-diagonal entries are integer
+forms, inductively by the displayed parallelogram calculation since $R>0$ implies $N_L>0$. Work on a relatively open cell $P=\operatorname{relint}K$, $K$ a
+rational polyhedral cone with extreme rays $r_1,\dots,r_\ell$. Since $P$ consists of the strictly positive combinations of
+all $r_j$, a form is positive, zero or negative on all of $P$ according to its values at the rays, or $P$ splits into
+three cells. Two forms are identified only if they agree at every $r_j$. If a form is at most a form $\beta$ somewhere
+on the closure of $P$ away from the origin, it is at most $\beta$ at some ray, by linearity. Enumerating at every ray all vectors with
+value at most $\beta(r_j)$ finds every form that can be at most $\beta$ on $P$, together with \emph{all} vectors carrying
+it, and multiplicities are summed over the union of the ray ellipsoids. For each such form $\kappa$ let $r(\kappa)$ be
+the number of model vectors minus the number of rival vectors with that form. Then for every $w\in P$ and every value
+$m\le\beta(w)$, $R(m)=\sum r(\kappa)$ over the forms with $\kappa(w)=m$: two different forms with equal values at $w$ are a tie,
+and a tie is the only way formal and actual counts differ. To test a deficit at a particular form $f$,
+first include the ellipsoids through $f(r_j)$ at \emph{every} ray. This finds every possible tie with $f$,
+even if $f$ met a previous bound at just one ray.
+\end{remark}
+
+\begin{proposition}[the transitions]\label{lf:transitions}
+Let a state be a cell $P$ with the doubled Gram $\widetilde G$ of its first $k\le3$ vectors given by linear forms.
+Choose a form $q$ of positive residual and enumerate through $\beta=q+2n_k$, with $n_0=0$.
+The following children, each again a cell, carry every rival basis assigned to that state.
+\begin{enumerate}
+\item If some form $f$ has $r(f)<0$: the cells $P\cap\{g=f\}$ for the forms $g$ with $r(g)>0$ on which $g-f$ takes
+both signs on $P$. Each has dimension $\dim P-1$; the rest of $P$ is excluded by (R1).
+\item If all residuals in that enumeration are nonnegative, take the cells on which the minimum
+$t=\min\{\kappa:r(\kappa)>0\}$ is attained by a fixed set of forms (all ties kept as cells), cut by $t\ge n_k$ with
+the equality cell kept. This is $n_{k+1}$ by (R2).
+\item On such a cell, for each $i\le k$ and each form $\varphi$ with $r(\varphi)>0$: the cells with
+$t\le\varphi\le t+n_i$ (equalities kept) on which $2(t+n_i)-\varphi$ coincides with a form of positive residual (on the
+whole cell, or on a tie cell as in~1); the magnitude $t+n_i-\varphi$ of the doubled pairing is identically zero
+or strictly positive there. Fix the sign of the first nonzero pairing to $+$ by reversing $v_{k+1}$, allow
+both signs for each later nonzero pairing and impose the cuts $|v_{k+1}+\sum c_iv_i|^2\ge t$ for $c\in\{-1,0,1\}^k$, equality cells kept. The child has rank $k+1$.
+\end{enumerate}
+At rank four a state is accepted when integer rows $y_1,\dots,y_4$ of $L_\epsilon$ have the norms and pairings of $\widetilde G/2$ on
+the span of $P$ and $|\det(y_{il})|=144$; otherwise (R3) is applied like~1 with forms of both signs, and on a ray it is
+decided outright.
+\end{proposition}
+
+\begin{proof}
+At a point of $P$ the rank-four model has more vectors below a sufficiently high bound than a lattice
+of rank at most three, by lattice point growth. Some norm therefore has positive residual, so at least
+one of its forms can serve as $q$. Item~1 is (R1) read through the tie identity: at a rival point the values tied with $f(w)$ must contribute a
+positive residual. In item~2 all residuals through the bound are nonnegative, so up to that bound $R(m)>0$ exactly where a form of positive residual takes
+the value $m$, and $q$ bounds the minimum. Item~3 is the display before the remark; all forms needed are at most
+$q+2n_k$, since $n_i\le n_k$ and $t\le q$. A nonnegative form that vanishes at one point of a relatively open
+set vanishes on its span, so no sign is ever fixed at an inner product vanishing only on part of a cell. The splits of
+items 2 and 3 are partitions, so no face is lost; a coincidence that occurs only on a boundary face of the closure of
+$P$ belongs to another cell, where it is treated with the forms identified on that face.
+\end{proof}
+
+Each step raises $k$ or lowers $\dim P$, and on a ray every comparison is numeric, so the search is finite. The kept
+doubled Grams satisfy every reduction inequality with coefficients in $\{0,\pm1\}$ weakly on the closed cell and are
+positive definite at every ray (tested exactly), which bounds every rival enumeration.
+
+\begin{remark}[why a missing embedding is no rejection, and when a change of basis is an isometry]\label{lf:noembed}
+A partial Gram that embeds in neither printed member is an ordinary possibility for an arbitrary rival, which is known
+only through its counts. Only (R1)--(R3), with their ties, exclude points. On the six exceptional rays a complete Gram
+with the model's counts that embeds in neither member at $w$ represents the third class. An orthogonal map of $\mathbb R^4$
+is a lattice isometry exactly when it carries a basis of one lattice to a basis of the other. Rows $y_i$ of $L_\epsilon$
+with the Gram of $v_1,\dots,v_4$ give an isometry of $\Lambda$ onto $\mathbb Z^4Y\operatorname{diag}(w)^{1/2}$, which is
+$L_\epsilon(w)$ precisely when $|\det Y|=144=[\mathbb Z^4:L_\epsilon]$; with $|\det Y|=144j$ it is an isometry onto a
+sublattice of index $j$ only.
+\end{remark}
+
+\begin{remark}[rational rays and irrational weights]\label{lf:rays}
+Every cut is by a rational form, so every cell has rational extreme rays and a one-dimensional cell is a rational ray.
+Irrational weights need no separate treatment: a point $w$, rational or not, lies in exactly one cell of each partition
+and in those tie cells that contain it, and every decision holds on a whole cell. A state survives only by acceptance,
+valid on its whole cell, or with all counts equal up to the enumeration cap. In the region covered by the independent
+check there is no such survivor; at the exceptional rays the check localized there finds exactly one, the third
+class. In this check the identity $\det\widetilde G=331776\,abcd$ decides nothing except on a one-dimensional cell,
+where it is homogeneous of degree four and is tested at the primitive generator, so no irrational zero of the quartic
+is ever involved.
+\end{remark}
+
+\subsection{One step on a whole cone}\label{sec:cone}
+Count antipodal pairs, including multiples of shorter vectors. On a cone $C$ of weight vectors record the Gram matrix
+of the first $k$ chosen vectors by its doubled inner products, which are linear forms in $w$; forms that agree on every
+generator of $C$ are identified. Every branch keeps all of its boundary points or accounts for them separately. The
+following rule makes a finite list possible: \emph{for any linear bound $f$, a vector of norm at most $f$ at some
+nonzero point of $C$ lies in the union of the closed ellipsoids of norm at most $f$ at the generators of $C$}, because
+the norm of a fixed vector is a linear function of $w$. Unions are taken of \emph{vectors} before multiplicities are
+added. A simultaneous embedding of a partial basis into a printed member always means equality of all pairings on the
+entire cone.
+
+\paragraph{Embedded choices.}
+If the current Gram embeds simultaneously into a printed member, subtract that subgroup by deleting every vector in its
+real span. Lemma~\ref{lem:basis} justifies this at each actual solution, even when the embedding is not unique. A
+shortest remaining vector of the model has every coordinate at most $12$ in absolute value: if $|x_i|>12$, subtract
+$12$ or $24$ on that axis towards zero; both vectors are shorter and lie in the module, and at least one of them lies
+outside the deleted span, since otherwise their difference and then $x$ would lie in it. Comparing all the resulting
+forms gives the lower envelope. At $k=3$, when the image lies in $x_4=0$ (in the coordinates of
+Lemma~\ref{unb:lem-axis4}), Lemma~\ref{lem:basis}(3) shows that the image is all of the ternary kernel $T$, and by
+Lemma~\ref{lem:basis}(1) the lattice $\Z v_1+\Z v_2+\Z v_3$ is saturated in the rival and has the Gram matrix of $T$.
+Proposition~\ref{unb:prop-height} then settles the whole part $3d\ge38c$ of the cone; the closed complement is
+processed further.
+
+\paragraph{Unplaced choices.}
+Otherwise subtract the counts of the rival's subgroup from those of the first model as formal profiles on $C$. A negative
+count at a profile $f$, even using only some compulsory rival vectors against all model vectors of that profile,
+forces $f$ to coincide at the actual point with a different model profile: the rival already needs more vectors of
+that norm than this model profile provides. Enumerate the model in the generator ellipsoids at $f$ and pass to every
+feasible equality. These cuts lower the dimension. The whole model multiplicity of a formal profile can also be read
+at one positive test point by keeping only the vectors with exactly that formal profile.
+
+\paragraph{A finite upper bound.}
+At the sum of the generators, enumerate both sides far enough to exhibit one formally positive residual $q$. This test
+point only selects a bound; it imposes no order on the norms elsewhere. Recompute all formal residuals in the union of
+the generator ellipsoids through $q$. Any negative residual forces a cut as above. Otherwise the least positive residual
+is the next norm throughout the cone at every possible solution, and every profile that can reach that norm has been
+included.
+
+\subsection{Weak minima and inner products}\label{sec:weak}
+A form that lies everywhere weakly above a retained form may be deleted for the sole purpose of selecting the
+\emph{value} of a minimum; where the two agree, the value is still available. For each retained candidate $t$, cut by
+all weak comparisons that make it minimal, and by $t\ge n_k$ if $k>0$. This yields a cover, possibly with overlaps. No
+multiplicity in a residual count is pruned by this rule.
+
+For each earlier basis vector $v_i$, the sum and the difference with a new shortest choice both lie outside the previous
+span. Their norms $f\le g$ satisfy
+\[
+ t\le f\le t+n_i,\qquad g=2(t+n_i)-f\le t+2n_i .
+\]
+Take the union of the model ellipsoids through $t+2n_i$. In the embedded case restrict to vectors outside the saturating
+span; in the unplaced case it is safe to include all vectors. For each possible $f$ require the other value $g$ to
+occur, passing to every equality with a linear profile from the same list. Try both signs of the doubled inner product
+$t+n_i-f$, up to reversing the new vector. A zero on a special face may give redundant choices, which are harmless.
+Test that adding any $\{-1,0,1\}$-combination of earlier choices does not shorten the new vector; this is a necessary
+test, not an assumption that such combinations certify reduction.
+
+Each successor either adds a basis vector, passes to lower dimension for a forced coincidence, or terminates. Equal
+states are merged only with identical restrictions on the same cone. When the partial Gram admits two embeddings the
+residual counts are intrinsic, so one selected embedding suffices. At rank four a simultaneous embedding is onto at any
+solution, because the covolumes are equal. Otherwise the computation uses compulsory rival vectors in cubes of
+half-width $1$, $2$ and $3$ in succession; it either finds the forced equalities of Section~\ref{sec:cone} or aborts.
+Rank-four subgroups need no enumeration in a possibly indefinite metric.
+
+\paragraph{A determinant exclusion.}
+If $\widetilde G=2G$ is a complete proposed Gram in doubled units, a necessary identity at the point is
+\[
+ \det\widetilde G-331776\,abcd=0,\qquad 331776=16\cdot144^2 .
+\]
+On a cone with two generators the homogeneous binary quartic in the cone coordinates can exclude a branch: its pure
+coefficients must be strictly of one sign and the others weakly of that sign. The coefficients are recovered from the
+values at $(1,0),(0,1),(1,1),(1,-1),(2,1)$. Outside the arithmetic guard the test is skipped, never assumed.
+
+\subsection{The scalar decision}\label{sec:scalar}
+A single ray reached by a branch has rational, hence after scaling primitive integral, weights, because the starting
+cones and every cut are rational. This applies only after reaching dimension one; the previous steps treat arbitrary
+irrational weights. On such a ray either a fully assigned Gram violates the necessary determinant congruence modulo
+$2^{64}$ on that branch, or the search restarts from the empty basis on that ray, as follows.
+\begin{enumerate}
+\item At height $\Theta$ enumerate all model norms and vectors through $\Theta$. In a partial Gram with $k\le3$ subtract
+\emph{all} subgroup vectors through that bound; a strict overcount is impossible. Existence and saturation of the
+required basis follow from Lemma~\ref{lem:basis}.
+\item Use the first remaining norm $t$. Try all pairs $f,g$ among the remaining norms with the sum and bounds of
+Section~\ref{sec:weak}, and both relative signs up to simultaneous reversal. When the table runs out or $t+2n_k>\Theta$,
+double $\Theta$ and restart. The initial $\Theta$ is six times the sum of the four weights, and every required restart succeeds
+before the hard cap. The norm table is integral, so twice every inner product of a true solution is integral.
+\item On four rows first reject a determinant mismatch modulo $2^{64}$. Check for a row map to either printed basis by
+matching the four model norms and all six pairings, and require the absolute determinant of the four ambient integer
+vectors to be $144$. For an unmapped Gram, a nonpositive compulsory norm or a strict overcount among vectors with
+coefficients bounded by $4$ suffices for rejection. Otherwise export the Gram for the final check.
+\end{enumerate}
+The $3{,}816{,}942$ scalar entries, with overlap, give $11{,}628{,}007$ complete basis choices mapped to the two printed
+members. These counts are neither classes nor distinct weights. After removing duplicates within each box, the unmapped
+export consists of $13$ Gram matrices. A failed basis search alone never proves distinctness unless all possible images
+have been tested.
+
+\paragraph{Exact final check.}
+Each exported Gram is read again: the two printed Grams are recomputed, positive definiteness and the exact determinant
+are verified, and then either an additional map or a contradiction is reconstructed. An equality of lattices is
+certified by an integer matrix of determinant $\pm1$; a failure by an enumeration of the two full ellipsoids with exact
+completion of squares.
+
+\subsection{Results}
+\begin{table}[!ht]
+\centering\small
+\caption{The finite decision by box. All entries count algorithm branches or tests, not classes.}\label{tab:results}
+\begin{tabular}{@{}crrrr@{}}
+\toprule
+box & symbolic nodes at $k=4$ & layer tests & scalar maps & exports\\\midrule
+1 & 9{,}548{,}317 & 2{,}632 & 2{,}857{,}489 & 5\\
+2 & 2{,}833{,}456 & 707 & 409{,}906 & 0\\
+3 & 5{,}337{,}139 & 341 & 1{,}097{,}787 & 2\\
+4 & 8{,}234{,}150 & 484 & 2{,}444{,}285 & 0\\
+5 & 6{,}989{,}306 & 400 & 1{,}546{,}893 & 0\\
+6 & 25{,}675{,}368 & 269 & 2{,}731{,}830 & 6\\
+7 & 2{,}066{,}837 & 0 & 539{,}817 & 0\\\midrule
+sum & 60{,}684{,}573 & 4{,}833 & 11{,}628{,}007 & 13\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+A layer test applies the ternary-kernel shortcut on the part $3d\ge38c$, sometimes only on a face; a complementary part
+can still contribute nodes at rank four. Five exported Grams map to the third classes of Table~\ref{tab:rows}: box~1 gives
+all three primed presentations and box~3 gives both presentations in row~I; the other orientations follow by duality.
+The remaining eight exports are rejections. In the undivided scale $G$ their first disagreements are as follows.
+\begin{center}\small
+\begin{tabular}{@{}lcrrr@{}}
+\toprule
+weights & box & Grams & norm & vectors: model versus rival\\\midrule
+$(7,19,41,229)$ & 1 & 2 & 2080 & 2 versus 4\\
+$(1,3,45,63)$ & 6 & 6 & 784 & 14 versus 12\\
+\bottomrule
+\end{tabular}
+\end{center}
+In particular a comparison of lengths that stopped shortly before $2080$ would keep a false candidate in box~1.
+
+\paragraph{An independent check of the cover.}
+A separate AI-assisted implementation, written from the derivation above without reading or importing either
+compiled engine, repeats the search on relatively open cells with exact integer arithmetic. It differs from the engines in
+design: the closed box is first split into its relatively open faces, so every facet, edge and corner ray is a cell of
+its own; every inequality keeps its equality case as a separate cell; there is no embedded shortcut, no ternary-kernel
+layer test, no scalar restart and no determinant decision except on one-dimensional cells; the fourth vector is
+followed through every shortest choice, and acceptance needs explicit rows $Y$ with $|\det Y|=144$. This program is an internal
+check of the project and is not part of the package.
+
+\begin{center}\small
+\begin{tabular}{@{}lrrrl@{}}
+\toprule
+part of box 7 ($A,S\in[1,2]$) & states & accepted leaves & survivors & status at freeze\\\midrule
+$B\in[1,2]$ & 847{,}127 & 3{,}392 & 0 & complete\\
+$B\in[2,4]$ & 1{,}081{,}032 & 6{,}280 & 0 & complete\\
+$B\in[4,8]$ & 703{,}206 & 4{,}091 & 0 & complete\\
+$B\in[8,16]$ & 1{,}579{,}260 & 7{,}134 & 0 & complete\\
+$B\in[16,32]$ & 2{,}740{,}675 & 9{,}284 & 0 & complete\\
+$B\in[32,64]$ & 794{,}128 & 3{,}874 & 0 & complete\\
+$B\in[64,108]$ & 670{,}875 & 4{,}131 & 0 & complete\\
+all of box 7 & 8{,}416{,}303 & 38{,}186 & 0 & complete\\
+\bottomrule
+\end{tabular}
+\end{center}
+The seven closed parts cover the closed box (shared faces are computed twice). In every part no positive-definiteness
+test failed, every accepted leaf is a basis of $L_+(w)$ or $L_-(w)$ on its whole cell, and nothing survived; this agrees
+with the absence of exports in box~7.
+Boxes 1--6 were not covered by this check; there it was applied only locally, on thin cones around the seven points of
+the exported rows.
+
+\paragraph{Readers and injected faults.}
+On the corner cube $B\in[1,2]$ every greedy basis of $L_\pm(w)$ at 81 points on all 27 faces (271 bases) is followed
+to an accepted leaf. A separate numeric search at a single point, with the same necessary conditions but no cells,
+finds no partial Gram missing from the cell search at 59 such points; every complete Gram passing its count test there is
+a printed member and is accepted.
+Deleting one sign choice loses 218 of the 271 bases. Deleting the equality children of the minimum comparison is
+invisible at those points, which never lie on an internal tie face; at the witnesses of the 18 deleted faces the numeric
+search finds 1{,}371 missing partial Grams and 38 lost bases of printed members, and none without the fault.
+A missed weak face is therefore detected only by points chosen on it; this is the reason the check partitions every
+cell instead of sampling.
+
+\paragraph{Comparison with the exports.}
+At each of the thirteen exported rows the independent code gives the same decision: on the five third-class rows
+exactly three complete Grams pass, two printed members and one mapped by explicit integer rows of determinant $\pm144$
+to the paired presentation of its row; the two long false rivals first disagree at norms $2080$ (model $2$, rival $4$)
+and $784$ (model $14$, rival $12$) in the undivided convention, as in the table above.
+Node, branch and restart counts of the two engines and of this check count different objects and are not compared.
+
+\paragraph{Scope, weakest step and shared assumptions.}
+The separate implementation covers the whole closed box~7, including the face $B=108$, and
+checks the local decisions at the exported rows. It relies on the proof of the finite search given above.
+The weakest independently checked step is the cone arithmetic of the splits themselves. The
+double description was compared with a brute-force ray computation on 3{,}508 random children, and a lost face elsewhere
+would be seen only at test points on it.
+The largest assumption shared with the two engines is the method: the greedy basis with its saturation and basis
+completion, the residual identity with ties, and the bound by the ray ellipsoids. A mistake in that reasoning would
+affect all three computations; it is proved by hand above and in Lemma~\ref{lem:basis}. Boxes 1--6, the unbounded ranges and
+the height and middle-ratio notes are outside this check.
+
+\subsection{Conclusion of the proof of Theorem~\ref{thm:A}}
+Suppose a rival enlarges the list in Theorem~\ref{thm:A}. Section~\ref{sec:unbounded} rules out such a rival
+in the unbounded ranges. After a possible duality the model weights therefore lie in one of the boxes of
+Table~\ref{tab:boxes}.
+Choose a basis as in Lemma~\ref{lem:basis}. At each stage its partial Gram has a representing branch by
+Sections~\ref{sec:cone} and~\ref{sec:weak}, or a scalar restart covers it. No unresolved branch of higher dimension
+remains. The scalar exits and the exact final checks leave only the classes of Theorem~\ref{thm:A}; Section~\ref{sec:family}
+supplies all of them and distinguishes the three exceptional spectra.
+
+\section{The 105 pencil}\label{sec:pencil}
+\paragraph{The pencil.}
+Put
+\[
+ A_{105}=\begin{pmatrix}8&2&1&-3\\2&12&5&-1\\1&5&16&3\\-3&-1&3&22\end{pmatrix},\quad
+ X=\begin{pmatrix}0&2&1&1\\2&4&1&-1\\1&1&0&3\\1&-1&3&6\end{pmatrix},\quad
+ 2R=\begin{pmatrix}0&2&0&-2\\-1&-1&1&-2\\1&-1&-1&0\\-1&1&-1&0\end{pmatrix},
+\]
+and let $L_1=\mathbb{Z}^4$ and $L_2=R\mathbb{Z}^4$ (column lattices) carry the metric $g_{s,t}=sA_{105}+tX$.
+One has $|\det R|=1$ and $\det(sA_{105}+tX)=64\,(20s^2+5st-t^2)^2$. The leading principal minors of $A_{105}+rX$ are
+$8$, $-4(r^2-6r-23)$, $-64(r^2-5r-20)$ and $64(r^2-5r-20)^2$, so $g_{s,t}$ is positive definite exactly on the
+\emph{positive set} $s>0$, $\ell<r=t/s<h$, where $\ell,h=(5\mp\sqrt{105})/2$.
+By \cite[Theorem~3.2]{IT} there is a bijection $L_1\to L_2$, independent of the parameters, preserving both
+$A_{105}[x]$ and $X[x]$. Hence $L_1$ and $L_2$ have the same length spectrum at every point of the positive set.
+This forward identity is used below only to place $L_2$ in the spectrum of $L_1$; the inverse itself does not use it.
+
+\begin{theorem}\label{pen:thm-105}
+Let $(s,t)$ lie in the positive set. Every rival of $(L_1,g_{s,t})$ is isometric to $(L_1,g_{s,t})$ or to
+$(L_2,g_{s,t})$. The two members are isometric exactly when $r=t/s$ lies in the orbit of $\{-1,1,3,5,7\}$ under the
+group $\Gamma$ of Lemma~\ref{pen:lem-reduction}; on the closed window $-1\le r\le7$ this happens exactly at
+$r=-1,1,3,5,7$. So the length spectrum has one class at these slopes and two classes at every other point of the
+window, and the same holds on the whole positive set after reduction.
+\end{theorem}
+
+The proof combines three hand arguments (Lemmas~\ref{pen:lem-reduction} and~\ref{lem:basis} and
+the soundness of the reconstruction) with two finite computations (Propositions~\ref{pen:prop-window}
+and~\ref{pen:prop-mergers}). No hypothesis is placed on the rival beyond its lengths: its Gram need not be
+rational, it need not meet $L_1$ or $L_2$ or share a sublattice of any index with them, and it carries no frame,
+basis, marking or parent. The marked index-two classification and the field identity of \cite{IT} are not used.
+
+\paragraph{Reduction to the closed window.}
+The integral matrices
+\[
+ U=\begin{pmatrix}0&1&1&0\\-1&0&0&1\\0&0&0&-1\\0&0&1&0\end{pmatrix},\qquad
+ V=\begin{pmatrix}-5&2&0&4\\-5&3&10&0\\-1&0&-3&2\\-4&1&-5&5\end{pmatrix}
+\]
+are unimodular, satisfy $U^2=V^2=-I$, and $R^{-1}UR$, $R^{-1}VR$ are integral unimodular; so each preserves $L_1$ and
+$L_2$ separately. Pullback acts on the coefficient column: $U^{\mathsf T}g_{s,t}U=g_{s',t'}$ with
+$(s',t')^{\mathsf T}=H(s,t)^{\mathsf T}$, and likewise $V$ with $K$, where
+\[
+ H=\tfrac12\begin{pmatrix}3&1\\-5&-3\end{pmatrix},\qquad K=\tfrac12\begin{pmatrix}223&85\\-585&-223\end{pmatrix}.
+\]
+A $2\times2$ matrix $m$ acts on slopes by $r\mapsto(m_{21}+m_{22}r)/(m_{11}+m_{12}r)$; thus $H(r)=-(3r+5)/(r+3)$.
+Let $\Gamma$ be the group of slope maps generated by $H$ and $K$.
+
+\begin{lemma}\label{pen:lem-reduction}
+Every slope of $(\ell,h)$ is carried into the closed window $[-1,7]$ by applying $H$ while $r<-1$ and $HKH$ while
+$r>7$; the loop stops. For every $\gamma\in\Gamma$ the members at $(s,t)$ and at $\gamma(s,t)$ are isometric member by
+member, with a positive metric. Consequently the length spectrum, its list of classes and the merger relation are
+constant on $\Gamma$-orbits.
+\end{lemma}
+
+\begin{proof}
+The matrices $H$ and $K$ are involutions, and $H$, $K$ and $HKH$ exchange $\ell$ and $h$ (an exact computation in
+$\mathbb{Q}(\sqrt{105})$). Each keeps the positive set: the scale factor $m_{11}+m_{12}r$ is positive at $r=\ell$ and
+at $r=h$, hence on $[\ell,h]$. In $y=(r-\ell)/(h-r)$ a M\"obius map that exchanges $\ell$ and $h$ acts as
+$y\mapsto\kappa/y$ with $\kappa>0$, so in $x=\log y$ it is a reflection of the line. The fixed slopes are $-1$ for $H$
+and $7$ for $HKH$ (the other roots, $-5$ and $25/3$, lie outside $(\ell,h)$). Write $\alpha=x(-1)$, $\beta=x(7)$ and
+$\delta=\beta-\alpha>0$.
+\emph{Left endpoint:} $H$ fixes $-1$ and maps $(\ell,-1)$ decreasingly onto $(-1,h)$.
+\emph{Right endpoint:} $HKH$ fixes $7$ and maps $(7,h)$ decreasingly onto $(\ell,7)$.
+If $x<\alpha$ then $H$ sends $x$ to $2\alpha-x$, which either lies in $[\alpha,\beta]$ or exceeds $\beta$ by $\delta$
+less than $x$ fell short of $\alpha$; symmetrically at $\beta$. So the loop stops after at most $\lceil d/\delta\rceil+1$
+steps, where $d$ is the distance from $x$ to $[\alpha,\beta]$, inside $[\alpha,\beta]=x([-1,7])$. Since
+$K=H(HKH)H$, the group $\Gamma$ is generated by the two reflections $H$ and $HKH$.
+The pullback identities and the fact that $U$ and $V$ fix $L_1$ and $L_2$ separately make $x\mapsto Ux$ an isometry
+$(L_i,g_{H(s,t)})\to(L_i,g_{s,t})$ for $i=1,2$; similarly for $V$.
+\end{proof}
+
+Both endpoints are needed: the orbits of $-1$ and of $7$ are $\alpha+2\delta\mathbb{Z}$ and $\beta+2\delta\mathbb{Z}$, and
+their points reduce exactly onto $-1$ or $7$; for instance $-13/5=H(7)$ reduces to $7$, and $-181/69=K(-1)$ reduces
+by $H$ to $99/13$ and then by $HKH$ to $-1$.
+
+\begin{remark}\label{pen:rem-khk}
+The right reflection is $HKH$ (the lattice map $UVU$), not $KHK$. The latter fixes $-181/69$, not $7$; together with
+$H$ it generates a subgroup of index two of $\Gamma$, with fundamental domain $[-181/69,-1]$. For example
+$HKH(15/2)=5$, whereas $KHK(15/2)=-370175/141101$, and alternating $H$ and $KHK$ from $15/2$ never enters $[-1,7]$.
+\end{remark}
+
+\paragraph{Window coordinates and profiles.}
+Put $M_0=(A_{105}-X)/4$ and $M_1=(A_{105}+7X)/4$, and $N_i=R^{\mathsf T}M_iR$. These four Gram matrices are even
+integral and positive definite, with determinants $49,9,49,9$. For $p=(u,v)$ with $u,v\ge0$ and $u+v=1$ the
+metric $uM_0+vM_1$ on $L_1$ is $g_{1/4,(7v-u)/4}$, of slope $r=7v-u$; so $p$ runs over the closed window, with
+$r=-1$ at $(1,0)$ and $r=7$ at $(0,1)$. For an integral homogeneous ray $(u,v)$ we use the undivided metric
+$uM_0+vM_1$. The \emph{profile} of $x\in L_1$ is the pair $f=(M_0[x],M_1[x])$ of even integers, and its norm at $p$
+is $p\cdot f=uf_0+vf_1$, affine in $p$.
+
+\paragraph{The finite reconstruction on the window.}
+Fix a ray $p$ of the window and a rival $\Lambda$ of $(L_1,uM_0+vM_1)$; by the small-time theta asymptotics it has rank
+four and the covolume of $L_1$. Take a basis as in Lemma~\ref{lem:basis} and write $d_k=|v_k|^2$. For
+$k\le3$ the vectors of $\Lambda$ outside $\operatorname{span}(v_1,\dots,v_k)$ are exactly $\Lambda\setminus\Lambda_k$,
+so their norms are the \emph{residual} multiset: the norms of $L_1$ minus those of $\Lambda_k$. Hence $t=d_{k+1}$
+is the least residual norm and $t\ge d_k$; both $|v_{k+1}\pm v_i|^2$ are residual norms at least $t$ with sum
+$2(t+d_i)$; the shorter one, $f$, satisfies $t\le f\le t+d_i$ and $|\langle v_{k+1},v_i\rangle|=(t+d_i-f)/2$; and
+$|v_{k+1}+w|^2\ge t$ for every $w\in\Lambda_k$. The program verifies $t+2d_k<28$ on every interval it retains, so
+every norm used lies below $28$. A vector of norm at most $28$ somewhere on the window has $M_0[x]\le28$ or
+$M_1[x]\le28$, because the norm is a convex combination of the two. So all candidates come from the finite
+\emph{template}, the vectors of $L_1$ in the union of the two closed endpoint ellipsoids at $28$: $905$ antipodal
+pairs on $485$ profiles.
+
+Each norm below $28$ at $p$ equals $p\cdot f$ for a template profile $f$, and two distinct profiles give the same
+value only on the \emph{tie} ray where $p\cdot(f-f')=0$, which is rational. Away from ties the Gram of
+$v_1,\dots,v_k$ is therefore $p\cdot\Phi$ for a pair $\Phi=(\Phi_0,\Phi_1)$ of integral matrices; this is deduced, not
+assumed. The program searches pairs (closed interval of the window, formal Gram $\Phi$) by the rules just listed,
+with weak inequalities only. A branch is dropped at a parameter only for one of these reasons: (a) the formal
+lattice has more vectors of some profile $e\le28$ than the template; (b) a partner $2(t+d_i)-f$ is not a residual
+profile; (c) one of the necessary inequalities above fails; (d) a candidate least norm is dominated throughout the
+interval by another residual profile, which then covers the same points; (e) a sign is fixed by reversing $v_{k+1}$.
+In cases (a) and (b) the program records every tie ray of the offending profile inside the interval. At an
+unrecorded parameter none of (a)--(e) can remove the branch followed by $\Lambda$ itself, so that branch reaches rank
+four. There, by Lemma~\ref{lem:basis}, its formal Gram is the Gram of $\Lambda$, and the program either finds
+a unimodular $T$ with $TM_iT^{\mathsf T}=\Phi_i$ (or $TN_iT^{\mathsf T}=\Phi_i$) for $i=0,1$, or would stop with an
+unresolved branch; it never stops. At every recorded ray the reconstruction is restarted with exact integer norms
+and counts. A complete rank-four Gram must then have the determinant of $L_1$, which discards the completions of
+index two, and is either mapped by a complete search onto one of the two members or differs from $L_1$ in some count
+through the cap; otherwise the program would stop. Both members must be reconstructed there, which is checked.
+
+\begin{proposition}\label{pen:prop-window}
+For every ray $p$ of the closed window, every rival of $(L_1,uM_0+vM_1)$ is isometric to $(L_1,uM_0+vM_1)$ or to
+$(L_2,uM_0+vM_1)$.
+\end{proposition}
+
+\begin{proof}[Proof and receipts]
+The argument above, with the following finite run. The interval search visits $1{,}463$ rank-four nodes; $38$ of them
+are closed by simultaneous maps ($14$ to $L_1$, $24$ to $L_2$), and it records $208$ rational rays, which include the
+five merger rays. The $208$ restarts reach $50{,}202$ complete Grams, of which $850$ have the right determinant;
+$827$ of these map to a member and $23$ fail a count. All are counts of branches of the algorithm, not of lattices.
+Every stored map was rechecked exactly. Two self-tests support the run: the parameter intervals of the placements of
+each member tile the closed window (each member is a rival of itself and is followed with exact profiles), and the
+endpoints of all node intervals, $44$ rays, are among the $208$ restarts. A second implementation of the restarts,
+written independently, finds at each of the $208$ rays one class at the five mergers and two elsewhere, with the same
+$850$ determinant-passing Grams and $23$ rejections.
+\end{proof}
+
+\begin{remark}[irrational parameters]\label{pen:rem-irrational}
+Every decision of the interval search is a sign condition on affine functions $p\cdot f$ with integral $f$, checked at
+the two rational endpoints of a closed interval, so it holds for every real $p$ in that interval. Tie rays are
+rational, so an irrational $p$ is never a recorded ray and is decided by the interval search alone. There a lattice
+isometry between formal pencils is automatically simultaneous: $T(p\cdot M)T^{\mathsf T}=p\cdot\Phi$ with $T$, $M$,
+$\Phi$ integral and $u/v$ irrational forces $TM_iT^{\mathsf T}=\Phi_i$ for $i=0,1$. Mergers are rational
+(Proposition~\ref{pen:prop-mergers}), so at every irrational point of the window there are exactly two classes.
+\end{remark}
+
+\begin{proposition}\label{pen:prop-mergers}
+On the closed window, $(L_1,uM_0+vM_1)$ and $(L_2,uM_0+vM_1)$ are isometric exactly at $r=-1,1,3,5,7$, that is at the
+rays $(1,0),(3,1),(1,1),(1,3),(0,1)$, with respectively $32,2,8,2,288$ isometries $L_2\to L_1$.
+\end{proposition}
+
+\begin{proof}
+An isometry sends the $j$-th basis vector of $L_2$ to a vector $y$ of $L_1$ of the same norm at $p$; since $u,v\ge0$
+and $u+v=1$, $M_0[y]\le(N_0)_{jj}$ or $M_1[y]\le(N_1)_{jj}$, a finite list. Each of the ten Gram equations is affine
+in $p$: it holds on the whole window, at one rational ray, or nowhere. Imposing them and unimodularity leaves exactly
+the five rays; the counts come from a complete search at each. This uses neither the spectrum nor the reconstruction.
+\end{proof}
+
+\begin{remark}[a false candidate]\label{pen:rem-foil}
+At the ray $(1,3)$, the merger $r=5$, the undivided metric is $A_{105}+5X$, of determinant $25{,}600$. The Gram with
+upper triangle $(8,2,4,2;12,2,0;16,-6;24)$ has the same determinant, and its counts agree with those of the member
+through norm $24$, but it has $8$ vectors of norm $28$ where the member has $6$ (both signs counted). It is one of the
+$23$ determinant-passing Grams rejected by a count. A matching determinant or a long matching prefix of counts is
+therefore not evidence of a rival.
+\end{remark}
+
+\begin{remark}[what is used]\label{pen:rem-uses}
+The source spectrum enters through the rank and covolume, the template and residual multiplicities, the excess tests
+and the exact counts of the restarts. Saturation enters through Lemma~\ref{lem:basis}: it makes the residual
+multiset correct for $k\le3$ and makes the rank-four formal Gram the Gram of $\Lambda$ itself. The determinant is used
+only in the restarts, to discard completions of index two; inside the interval search the determinants of the two
+pencil generators are compared only as a filter before a map search. Proposition~\ref{pen:prop-mergers} uses
+unimodularity of a lattice isomorphism, not a Gram determinant. The forward identity of \cite{IT} is needed only
+for the statement that $L_2$ has the spectrum of $L_1$.
+\end{remark}
+
+\section{Placements of relative index two}\label{sec:graph}
+Throughout, $C$ and $F$ denote lattices of rank four in a Euclidean space, $I=C\cap F$, and a \emph{placement} of two
+classes is a pair of representatives in one Euclidean space whose intersection has index two in both. The placement
+graph $\Gamma(\sigma)$ of a length spectrum $\sigma$ is defined only now, after Theorems~\ref{thm:A} and~\ref{thm:B}.
+
+\begin{lemma}\label{pen:lem-kernel}
+Two distinct classes are adjacent in $\Gamma(\sigma)$ if and only if an index-two sublattice of one is isometric to an
+index-two sublattice of the other. Every index-two sublattice of a lattice with basis $b_1,\dots,b_4$ is the kernel
+$\{\sum x_ib_i: f\cdot x\equiv0\bmod2\}$ of one of the $15$ nonzero $f\in\mathbb{F}_2^4$.
+\end{lemma}
+
+\begin{proof}
+If $C$ and $F$ are placed, $I$ is an index-two sublattice of both. Conversely let $\phi\colon K\to K'$ be an isometry
+from an index-two sublattice $K$ of $C$ onto an index-two sublattice $K'$ of $F$. Since $K$ spans, $\phi$ extends to a
+linear isometry $\Phi$ of the real spans; put $F^*=\Phi^{-1}(F)$. Then $C$ and $F^*$ contain $K$ with index two. They are
+different lattices, because their classes differ, so $C\cap F^*$ is a lattice between $K$ and $C$ other than $C$,
+hence equal to $K$, of index two in $C$ and in $F^*$. The last sentence is the correspondence between index-two
+subgroups of $\mathbb{Z}^4$ and nonzero homomorphisms $\mathbb{Z}^4\to\mathbb{F}_2$.
+\end{proof}
+
+\begin{lemma}\label{pen:lem-unique}
+Fix a lattice $C$ and the class of a lattice $F$. Suppose that exactly one index-two sublattice $K_0$ of $C$ and one
+index-two sublattice $K_0'$ of $F$ are isometric, and that $\operatorname{Aut}(K_0)=\{\pm1\}$. Then there is exactly one
+lattice $F^*$ in the real span of $C$ that is isometric to $F$ and placed with $C$. In particular the placement is
+unique up to simultaneous isometry.
+\end{lemma}
+
+\begin{proof}
+Existence is Lemma~\ref{pen:lem-kernel}. Let $F^*$ and $F^{**}$ be two such lattices with isometries
+$\psi^*\colon F^*\to F$ and $\psi^{**}\colon F^{**}\to F$. By the hypothesis $C\cap F^*=C\cap F^{**}=K_0$ and both maps
+carry $K_0$ onto $K_0'$. Hence $(\psi^{**})^{-1}\psi^*$ restricts to an automorphism of $K_0$, which is $\pm1$; since
+$K_0$ spans, the linear map $(\psi^{**})^{-1}\psi^*$ is $\pm1$, and $F^{**}=\pm F^*=F^*$.
+\end{proof}
+
+\begin{table}[!ht]
+\centering\small
+\caption{Kernel comparisons in the scale $Q=G/6$ of Table~\ref{tab:rows}. For each pair of classes, the number of
+isometric pairs among the $15\times15$ pairs of index-two sublattices, and in parentheses the largest value of $Q/2$ at
+which the counts of a non-isometric pair first differ. Count sequences are compared through $Q/2=180$; every equal
+pair is confirmed by an explicit isometry.}\label{pen:tab-kernels}
+\begin{tabular}{@{}cccc@{}}
+\toprule
+row & classes $0,1$ & classes $0,2$ & classes $1,2$\\\midrule
+I & $1\ (45)$ & $0\ (43)$ & $1\ (37)$\\
+II & $1\ (43)$ & $1\ (49)$ & $0\ (45)$\\
+III & $1\ (55)$ & $0\ (45)$ & $1\ (45)$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{proposition}\label{pen:prop-paths}
+In each row of Table~\ref{tab:rows} the placement graph of the common spectrum is a path on the three classes: its
+edges are the pairs $\{+,-\}$ at $w$ and $\{+',-'\}$ at $w'$, that is $\{0,1\},\{1,2\}$ in rows I and III and
+$\{0,1\},\{0,2\}$ in row II. The two tips are not adjacent, and each edge has exactly one placement up to simultaneous
+isometry.
+\end{proposition}
+
+\begin{proof}
+At each of the six weights $L_+$ and $L_-$ meet with index two in both (computed in ambient coordinates), so the two
+presentation pairs are edges. By Lemma~\ref{pen:lem-kernel} the edges are exactly the pairs of classes with an
+isometric pair of kernels. Table~\ref{pen:tab-kernels} gives exactly one such pair for each presentation pair and
+none for the tips: a differing count is a proof of non-isometry, and each equal pair is an explicit isometry. In every
+equal pair the kernel has an automorphism group of order two (a complete search), so Lemma~\ref{pen:lem-unique}
+gives uniqueness.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:C}]
+Let $\{C,F\}$ be an edge of $\Gamma(\sigma)$. Then $\theta_C=\theta_F$ and $[C:I]=[F:I]=2$, the hypotheses of
+\cite[Theorem~1.1]{IT}. Its first alternative, $C$ isometric to $F$, is excluded because the classes are distinct.
+So there are $c>0$ and a linear isomorphism $\phi$ with either $\{\phi C,\phi F\}=\{L_+(w),L_-(w)\}$ and
+$Q[x]=c\sum_iw_i(\phi x)_i^2/12$ for some $w$ with positive entries, or $\{\phi C,\phi F\}=\{L_1,L_2\}$ and
+$Q[x]=c\,(sA_{105}+tX)[\phi x]$ on the positive set. This is the only use of \cite{IT}, and it concerns the edge alone.
+
+Now let $D$ be any vertex. It has the spectrum $\sigma$, so after the similarity it is a rival of the member, with no
+placement, frame or marking assumed. In the second case Theorem~\ref{thm:B} makes $D$ isometric to $L_1$ or $L_2$; as
+$C$ and $F$ are distinct we are off the mergers, and $\Gamma(\sigma)$ is the single edge $\{C,F\}$. In the first case
+sort $w$ (Lemma~\ref{lem:perm}); the entries are distinct because $C\not\cong F$ (Theorem~\ref{thm:A}, part~3). If $w$
+is not on one of the six rays, Theorem~\ref{thm:A} gives the two classes $C,F$ and a single edge. If $w=\lambda w_0$
+with $w_0$ one of the six vectors, there are exactly three classes, and Proposition~\ref{pen:prop-paths}, applied
+after the similarity of factor $\lambda$, gives the path. If both cases apply to the same edge,
+both theorems apply and agree. Conversely the three rows do give paths, and their spectra are pairwise not similar
+(Proposition~\ref{prop:scale}), so up to a common scale the paths occur exactly for these three spectra.
+\end{proof}
+
+\begin{corollary}\label{pen:cor-square}
+Let $\sigma$ be the spectrum of a lattice with a rational Gram matrix whose placement graph has an edge and at least
+three vertices. Then $\sigma$ is $c$ times the spectrum of one of the rows with $c$ rational, and the determinant is
+$c^4m^2$ with $m=920$, $1496$ or $1456$, the square of a rational number. The two tips of such a path cannot be placed at
+relative index two.
+\end{corollary}
+
+\begin{proof}
+By Theorem~\ref{thm:C} the spectrum is $c$ times that of a row in the scale $G/6$, where the minimum is $24$; the
+minimum of a rational Gram is rational, so $c$ is. The determinants of Table~\ref{tab:rows} are $920^2$, $1496^2$ and
+$1456^2$, and scaling by $c$ multiplies the determinant by $c^4$. The last sentence is Proposition~\ref{pen:prop-paths}.
+\end{proof}
+
+\begin{remark}\label{pen:rem-graph-scope}
+Each of the nine classes of the rows is indecomposable: a connected set of vectors, each lying in one summand of any
+orthogonal splitting, spans the space. Nothing is asserted for a spectrum whose graph has no edge; there
+\cite[Theorem~1.1]{IT} gives no presentation and the argument does not start. The theorem also does not classify
+pairs of lattices with equal spectra in other relative positions.
+\end{remark}
+
+\section{The six parents and their signed series}\label{sec:parents}
+\paragraph{The parents.}
+At each of the six weight vectors of Table~\ref{tab:rows} write $C=L_+$ and $F=L_-$ for the two row lattices, now in
+the original metric $D/12$ of Conway and Sloane (one twelfth of our norms), and $I=C\cap F$. The quotient
+$(C+F)/I$ is a group of order four and exponent two, so exactly three lattices lie strictly between $I$ and $C+F$:
+$C$, $F$ and the \emph{parent} $P$. In coordinates with respect to the rows of $B_+$, with $J$ the all-ones matrix,
+\[
+ C=\mathbb{Z}^4,\qquad F=\mathbb{Z}^4\,\tfrac12(S_0-I_4),\qquad I=\{y\in\mathbb{Z}^4:\textstyle\sum_iy_i\equiv0\bmod2\},\qquad
+ P=\mathbb{Z}^4\,\tfrac12(2I_4-J),
+\]
+row lattices in each case. The matrix $Y=(2I_4-J)B_+/4$ is integral, $2Y$ is a basis of $P$ in ambient coordinates,
+and the Gram matrix of $P$ in the metric $D/12$ is $H=YDY^{\mathsf T}/3$.
+
+\begin{proposition}\label{pen:prop-parents}
+The six parents are primitive, odd and integral, with only the automorphisms $\pm1$, hence indecomposable, and pairwise
+not isometric. Their invariants are:
+\begin{center}\small
+\begin{tabular}{@{}crccc@{}}
+\toprule
+row & $\det H$ & minimum at $w$, $w'$ & $|\operatorname{Aut}P|$ at $w$, $w'$ & largest first nonzero coefficient at $w$, $w'$\\\midrule
+I & $52{,}900$ & $3,6$ & $2,2$ & $180,148$\\
+II & $139{,}876$ & $3,6$ & $2,2$ & $172,180$\\
+III & $132{,}496$ & $3,8$ & $2,2$ & $196,164$\\
+\bottomrule
+\end{tabular}
+\end{center}
+The last column is explained in Proposition~\ref{pen:prop-rejections}; it uses the integer norm $H[2y+a]$.
+\end{proposition}
+
+\begin{proof}
+Every entry was computed in exact arithmetic from $S_0$ and the weights alone: the index and exponent of
+$(C+F)/I$, the three intermediate lattices, the coordinate formulas, the content, the parity of the diagonal, the
+determinant (which is $abcd$, the determinant of the members in the metric $D/12$) and the minimum. The automorphism
+group was found by a complete search over images of the basis vectors. A nontrivial orthogonal splitting would give the
+automorphism $-1$ on one summand and $+1$ on the other, so $\operatorname{Aut}P=\{\pm1\}$ forces indecomposability. The
+determinants separate the rows and the minima separate $w$ from $w'$.
+\end{proof}
+
+\paragraph{Signed series.}
+For $a,b\in\mathbb{F}_2^4$, represented by $0/1$ vectors, put
+\[
+ T_H[a,b](t)=\sum_{y\in\mathbb{Z}^4}(-1)^{y\cdot b}\exp\bigl(-\pi t\,H[y+a/2]\bigr),\qquad t>0.
+\]
+If $a\cdot b$ is odd, $y\mapsto-y-a$ preserves the norm and reverses the sign, so $T_H[a,b]=0$ for every $H$; these
+$120$ labels are not considered. The remaining labels with $a,b\neq0$ number $105$.
+
+\begin{proposition}\label{pen:prop-positive}
+At each of the six weights, $T_H[\mathbf1,\mathbf1]=\theta_F-\theta_C$ identically in $t$, where $\mathbf1=(1,1,1,1)$.
+Hence $T_H[\mathbf1,\mathbf1]=0$ in every degree.
+\end{proposition}
+
+\begin{proof}
+In the coordinates above the basis of $P$ consists of the rows of $\tfrac12(2I_4-J)$, so the point $y+\mathbf1/2$ of
+the sum is
+\[
+ z=(y+\tfrac12\mathbf1)\,\tfrac12(2I_4-J)=y-\tfrac12\bigl(\textstyle\sum_iy_i+1\bigr)\mathbf1 .
+\]
+If $\sum y_i$ is odd, $z$ is integral with odd coordinate sum, a point of $C$ outside $I$. If $\sum y_i$ is even,
+$z=(y-\tfrac12\sum_iy_i\,\mathbf1)-\tfrac12\mathbf1$ with the first term in $I$; since the first row of
+$\tfrac12(S_0-I_4)$ is $-\tfrac12\mathbf1$, the lattice $F$ is $I\cup(I-\tfrac12\mathbf1)$, so $z$ lies in $F$
+outside $I$. The map $y\mapsto z$ is affine and injective, as $\det(2I_4-J)=-16$, and its image is the coset
+$-\tfrac12\mathbf1+P$, which is exactly $(C\setminus I)\cup(F\setminus I)$. The sign $(-1)^{y_1+y_2+y_3+y_4}$ is $+1$
+exactly when $\sum y_i$ is even. Therefore
+$T_H[\mathbf1,\mathbf1]=\theta_{F\setminus I}-\theta_{C\setminus I}=\theta_F-\theta_C$, which vanishes for every positive
+weight vector by Proposition~\ref{prop:flip}.
+\end{proof}
+
+As a control, the coefficients of $T_H[\mathbf1,\mathbf1]$ were compared with $\theta_F-\theta_C$ through member norm
+$125$ at all six weights; they agree and vanish.
+
+\begin{remark}\label{pen:rem-three-symmetries}
+Three different things must be kept apart here. The members $C$ and $F$ are not isometric: they are distinct classes
+(Proposition~\ref{prop:rows} and Theorem~\ref{thm:CH}). The parent has no symmetry other than $\pm1$, so no
+automorphism of $P$ exchanges $C$ and $F$. The vanishing comes from the norm-preserving bijection $C\to F$ of
+Proposition~\ref{prop:flip}, a change of sign of one coordinate applied to each vector separately, which is not
+linear. The sign convention fixes the identification: the part with $y\cdot b$ even is $F$, the part with $y\cdot b$
+odd is $C$, so the series is $\theta_F-\theta_C$; the label $a\cdot b=4$ is even.
+\end{remark}
+
+\begin{proposition}\label{pen:prop-rejections}
+At each of the six weights, every one of the other $104$ labels has a nonzero coefficient: there is an $n\le500$ with
+$\sum_{y:\,H[2y+a]=n}(-1)^{y\cdot b}\neq0$. Over the six parents these are $624$ first nonzero coefficients, the
+largest of which, per parent, are listed in Proposition~\ref{pen:prop-parents}.
+\end{proposition}
+
+\begin{proof}
+An exact enumeration of all $v=2y+a$ with $H[v]\le500$ on each parent, followed by the signed sums for the $105$
+labels. A nonzero coefficient is a proof that the series does not vanish.
+\end{proof}
+
+\begin{remark}\label{pen:rem-parent-scope}
+Conversely a vanishing $T_H[a,b]$ gives two lattices of index two over $\ker b\subset P$, obtained by adjoining the
+two half-shift classes that $b$ separates \cite[Proposition~2.2]{IT}. If they are not isometric and their spectrum
+has a third class, Theorem~\ref{thm:C} and Proposition~\ref{pen:prop-paths} force one of the six placements
+above, and their sum and intersection recover $P$. Vanishing series with isometric members, or explained by an
+isometry of members that does not act on the parent, are not classified here.
+\end{remark}
+
+\section{Verification}\label{sec:verify}
+\begingroup\sloppy
+The companion package provides a single offline entry point, \texttt{reader.py},
+and a standalone byte-identity checker, \texttt{integrity.py}, backed by
+\texttt{SHA256SUMS}. Every command requires Python~3.10 or newer (verified by static
+AST and attribute scan; \texttt{family/signs.py} calls \texttt{int.bit\_count()}),
+the flags \texttt{-I -B}, and enabled assertions; running with \texttt{-O} or
+\texttt{-OO} is refused. No files are written inside the package tree, and any
+\texttt{--json-out} receipt path must lie strictly outside it. Root \texttt{.git}
+metadata and \texttt{\_\_pycache\_\_} caches are ignored by \texttt{integrity.py},
+so a fresh Git checkout passes while omitted, repeated, malformed, escaping,
+absolute, drive-letter, backslash, symlink, missing, altered, and unlisted entries
+are rejected. Passing \texttt{identity} verifies byte identity only and proves no
+theorem.
+
+Receipts omit elapsed time and absolute paths. A stage can report \texttt{PASS},
+\texttt{FAIL}, \texttt{INCOMPLETE} or \texttt{OPTIONAL\_SKIPPED}. The reader returns 0 on success
+and 1 on a failed stage or disabled assertions. Bad usage and a failed standalone \texttt{identity}
+check return 2. An incomplete run returns 3, including missing compiler tools, partial
+\texttt{--only} runs and \texttt{all --skip-compiled}.
+
+\begin{table}[ht]
+\centering
+\footnotesize\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}llll@{}}
+\toprule
+Stage & Toolchain & Verification kind & Scope \\
+\midrule
+\texttt{identity} & Python stdlib & Identity only & \texttt{SHA256SUMS} against embedded inventory \\
+\texttt{prereqs} & Python stdlib & Toolchain probe & Reports Python, \texttt{g++}, OpenMP, GMP~C++, UBSan \\
+\texttt{example} & Python stdlib & Live exact & Three-class $J$-statistic, row maps, two-shell witnesses \\
+\texttt{quick} & Python stdlib & Live exact & \texttt{example}, printed tables, boundary, 105 controls, gluing \\
+\texttt{native} & Python stdlib & Regenerated & \texttt{quick}, 105 interval, height cones, four centre reductions \\
+\texttt{damage} & Python stdlib & Adverse tests & 22 fault, hash-bypass, boundary, and false-rival checks \\
+\texttt{compiled} & Linux, \texttt{g++}, OpenMP, GMP & Regenerated & Primary 7-box cover, exports, and second scalar check \\
+\texttt{other} & Linux, \texttt{g++}, OpenMP & Regenerated & Polygon-hull 7-box cover and second scalar check \\
+\bottomrule
+\end{tabular}
+\caption{The stages of the reader.}
+\end{table}
+
+\paragraph{What the pure-Python stages check.}
+No compiler is required for \texttt{identity}, \texttt{prereqs}, \texttt{example},
+\texttt{quick}, \texttt{native}, or \texttt{damage}. In particular,
+\texttt{example} checks the three exceptional pairs at Gram scale $G_\epsilon(w)/6$
+using both the ambient outer-product trace formula for $J$ and an independent
+LDL\textsuperscript{T} basis-coordinate computation, verifies the unimodular row
+maps ($\det = \pm 1$) establishing each repeated class, separates the three spectra
+up to common scale by their distinct determinants at common minimum~$24$, confirms
+the two-shell witnesses, and records that truncating $J$ to cutoff~$69$ collapses
+all three rows from three distinct values to two.
+The \texttt{quick} stage adds the printed-family tables, the exact $6{,}400$-cell
+boundary checker (\texttt{reader\_core/boundary.py}, seven cap certificates and
+strictness checks), the standalone 105 pencil controls
+(\texttt{reader\_core/pencil\_controls.py}: mergers at slopes $-1,1,3,5,7$,
+nonmerger at $0$, outside slope $-12/5$ reduced by $H$ to $11/3$, determinant-$25{,}600$
+foil, and closed-window tiling coverage over \texttt{pencil/FULL.json}), the 105
+spotlight check, and the middle-ratio gluing check. The \texttt{native} stage
+regenerates the 105 inverse ($1{,}463$ rank-four interval nodes, $38$ simultaneous
+maps, $208$ scalar restarts, $50{,}202$ complete Grams), the $2{,}825$-cone height
+calculation (maximum reach $531/14 < 38$), and the four continuous-centre
+reductions.
+
+\paragraph{Compiled seven-box routes and entry accounting.}
+Both compiled stages build in temporary directories with \texttt{-O3 -std=c++17
+-Wall -Wextra -Werror -fopenmp -D\_GLIBCXX\_ASSERTIONS}; the primary solver
+(\texttt{family/wide/tails.cpp}) additionally links GMP~C++ (\texttt{gmpxx.h},
+\texttt{-lgmpxx -lgmp}), while the alternate solver (\texttt{family/second/hull.cpp}
+and \texttt{wide.cpp}) needs no GMP. One ``scalar entry'' is a primitive positive
+integer weight tuple $(a,b,c,d)$ emitted when a symbolic branch drops to
+dimension~$1$. Entries overlap across the seven closed boxes and are neither
+globally distinct weight tuples nor isometry classes; map counts likewise count
+mapped basis choices.
+\begin{itemize}
+\item \textbf{Primary} (\texttt{compiled}, 4 threads):
+$60{,}684{,}573$ rank-four symbolic nodes, $4{,}833$ ternary height-cut tests,
+$3{,}816{,}942$ primitive ray entries, $11{,}628{,}007$ basis-choice maps
+($5{,}817{,}327$ plus, $5{,}871{,}640$ minus, $60{,}960$ both), $97{,}984$
+\texttt{full\_fail} exclusions, $793{,}685$ doubling retries, and $13$
+deduplicated-per-region rows in \texttt{open.tsv} ($5$ third-class presentations
+and $8$ false candidates). The second scalar checker (\texttt{isolated.cpp})
+matches all $3{,}816{,}942$ rays ($508{,}317{,}348$ nodes, $11{,}628{,}007$ maps,
+$5$ known third-class entries, $97{,}992$ exclusions, $793{,}638$ retries; the
+$47$-retry difference arises because exact determinant rejection fires before
+ellipsoid exhaustion on incompatible rank-four leaves).
+\item \textbf{Alternate} (\texttt{other}, 4 threads):
+$79{,}966{,}680$ rank-four symbolic nodes ($7{,}168{,}893$ cuts), $377{,}832$
+embedded exits, $2{,}297$ ternary exits, $135{,}229$ bound extensions, and
+$4{,}663{,}407$ primitive ray entries ($1{,}450{,}249 + 216{,}651 + 505{,}705 +
+888{,}629 + 560{,}593 + 832{,}364 + 209{,}216$), all checked by \texttt{wide.cpp}
+($586{,}890{,}097$ nodes, $14{,}153{,}017$ mapped basis choices, $5$ known extra
+entries, $157{,}527$ exclusions, $833{,}329$ retries).
+\item \textbf{Sanitizer diagnostic.}
+The additional run on region~$7$ used the compiler flags \texttt{-fsanitize=undefined}
+and \texttt{-fno-sanitize-recover=all}. It raised no traps and reproduced the exact output digests.
+\end{itemize}
+Both compiled codebases share the same authoring process, unbounded-ratio
+reductions (including the cited real ternary cutoff theorem), greedy-basis and
+saturation lemma, generator-ellipsoid union rule, weak-minimum rule, and seven
+closed boxes. The alternate route replaces adjacency-list clipping with
+two-dimensional monotone-chain polygon convex hulls, uses explicit profile
+inventories without the short-list cube, reverses scalar backtracking order with
+exact 128-bit determinants, and includes an inline six-ray bank matched to the
+printed examples by \texttt{family/witnesses.py}; the primary route has no bank.
+Auditing exact-width bounds confirms checked arithmetic throughout (128-bit
+intermediates, GMP Cramer certificates on every non-adjacent cone cut, unsigned
+64-bit determinant exclusions only, and explicit overflow throws); one minor
+non-critical hardening note is that \texttt{anchor()} in \texttt{scalar.h}
+accumulates in \texttt{int64\_t}, though it is invoked solely on the six bank rays
+($\max w = 374$).
+
+\paragraph{Fault detection and false-competitor controls.}
+The \texttt{damage} stage runs $22$ checks strictly on disposable temporary copies,
+leaving the package untouched. After re-hashing \texttt{SHA256SUMS} so
+\texttt{integrity.py} passes, it confirms mathematical rejection of an extra sign
+characteristic, a damaged unimodular row map, a damaged kernel placement isometry,
+omitted simultaneous tie cuts in the 105 pencil, a wrong weak-for-strict dominance
+inequality in the height lemma, truncated regions (height reach below~$38$; 105
+interval cap~$16$, scalar cap~$24$, and half-interval restriction---noting that
+interval caps $20$ and $24$ still yield byte-identical \texttt{FULL.json}),
+inconsistent multiplicities in \texttt{REGIONS.json}, an altered uncompressed
+digest in \texttt{cc1\_open.tsv.gz}, missing sign/member directions, prematurely
+stopped node caps, the four boundary strictness and open-top gap faults, and
+the missing-placement coverage-gap fault (which detects silent branch
+omission that \texttt{window.py} alone does not abort on). It also verifies
+missing-compiler reporting (\texttt{INCOMPLETE}), refusal of \texttt{-O}, refusal
+of inside-package output, \texttt{OPTIONAL\_SKIPPED} mapping to
+\texttt{INCOMPLETE} (exit~$3$), the cutoff-$69$ collision on all three rows,
+\texttt{integrity.py} fault rejection (including POSIX symlinks on Linux while
+allowing root \texttt{.git}), and positive rejection of all $9$ long-prefix false
+competitors (counts of vectors, member versus candidate): the two $(7,19,41,229)$ exports (matching through
+$2{,}079$, failing at $2{,}080$: $2$ versus $4$), the six $(1,3,45,63)$ exports (matching through $783$, failing at
+$784$: $14$ versus $12$), and the 105 $(1,3)$ determinant-$25{,}600$ foil (an even lattice agreeing through norm
+$24$ and failing at $28$: $6$ versus $8$).
+
+\paragraph{Tested platforms and measured resources.}
+Pure-Python stages were verified from clean directories containing spaces and
+fresh \texttt{.git} repositories on Windows~AMD64 (Python~3.11.9) and Linux
+Ubuntu~24.04 under WSL2 (Python~3.12.16, kernel
+\texttt{6.18.58.1-microsoft-standard-WSL2}). Compiled stages were verified on
+Linux Ubuntu~24.04 with \texttt{g++ 13.3.0}, OpenMP, and GMP~C++:
+\begin{itemize}
+\item \texttt{native} (Windows, 1 core): $208.344\,\mathrm{s}$, peak job commit
+$188{,}973{,}056\,\mathrm{B}$ ($\approx 180.2\,\mathrm{MiB}$).
+\item \texttt{compiled --threads 4} (Linux WSL, 4 OpenMP threads):
+$500.514\,\mathrm{s}$, peak $393.3\,\mathrm{MB}$ (largest child RSS
+$341{,}992\,\mathrm{KiB}$).
+\item \texttt{other --threads 4} (Linux WSL, 4 concurrent region processes):
+$335.207\,\mathrm{s}$, peak $1{,}531.7\,\mathrm{MB}$ (largest child RSS
+$775{,}208\,\mathrm{KiB}$; readers should allow at least $2\,\mathrm{GiB}$ RAM).
+\item \texttt{compiled --threads 4 --sanitize --only 7} (Linux WSL):
+$29.332\,\mathrm{s}$, peak $431.9\,\mathrm{MB}$ (exits \texttt{3},
+\texttt{INCOMPLETE} in \texttt{reader.py} as a partial subset).
+\end{itemize}
+Replaying a package check reproduces the verified computation and its digests; it
+does not substitute for an independent derivation of the symbolic cover engine or
+the cited external theorems.
+\endgroup
+
+\paragraph{Proof and reproduction.} The package does three different things. It checks the identity of its files,
+which authenticates them against known digests and proves nothing. It reproduces the finite computations of
+Sections~\ref{sec:family}--\ref{sec:parents} from the shipped programs and compares their outputs with the stored
+digests and counts; agreement shows that the programs, run again, give the same results, not that the programs
+implement the mathematics correctly. And it runs deliberate faults, each of which must be rejected for a
+mathematical reason after the hash check has been bypassed. The mathematical correctness of the finite computations
+rests on the arguments of the paper, on the independent implementations listed in Section~\ref{sec:deps}, and on
+the reader's own scrutiny.
+
+\section{Dependencies, assistance and status}\label{sec:deps}
+
+\paragraph{Cited results.}
+\begin{itemize}
+\item \dep{CS} \cite[Theorem~1]{CS}: the construction. Its equality of spectra is reproved in
+Proposition~\ref{prop:flip}.
+\item \dep{CH} \cite[Theorem~8]{CH}: non-isometry of $L_+(w)$ and $L_-(w)$ for four distinct weights; used for part~3 of
+Theorem~\ref{thm:A} and for the count ``exactly two'' in Table~\ref{tab:answer}.
+\item \dep{T3} \cite[Theorem~1(1)]{T3}: for rank-three real lattices of equal covolume, agreement of the length lists
+through three times the third successive squared minimum of one of them implies isometry. It is used for every cap
+of Section~\ref{sec:unbounded}. It is a computer-assisted preprint by the same author, without an independent referee
+report. The bound itself is due to Schiemann \cite[Theorem~4.5]{Sch}, who writes before that theorem that the
+conditions involving the determinants were checked by a heuristic decision procedure; the proof in \cite{T3} is
+independent of Schiemann's.
+\item \dep{IT} \cite[Theorem~1.1]{IT}: every relative-index-two pair with equal theta series is isometric, a marked
+Conway--Sloane pair or a marked 105 pair. It is used only in Theorem~\ref{thm:C}. The forward identity of the 105 pencil
+and its parameter symmetries are also taken from \cite{IT}.
+\end{itemize}
+
+\paragraph{Finite computations of this paper.} Every tag names a computation whose program is in the package;
+Section~\ref{sec:verify} gives the commands.
+\begin{itemize}
+\item \dep{C:pos} (Section~\ref{sec:family}): the residues modulo $12$ for the sign flip and the permutations, the row
+maps, the statistic $J$ and the two-shell witnesses (stages \texttt{example} and \texttt{quick}).
+\item \dep{C:cover} (Section~\ref{sec:unbounded}): the cover of $\{A,B,S\ge1\}$ by the cap rules, the middle-ratio ranges
+and the seven closed boxes, with the cap certificates and the strict inequalities (stage \texttt{quick}).
+\item \dep{C:height} and \dep{C:middle} (Section~\ref{sec:unbounded}): the translate computation of the height lemma and the
+four continuous-centre reductions of the middle ratio with their gluing (stages \texttt{native} and \texttt{quick}).
+\item \dep{C:box} and \dep{C:box2} (Section~\ref{sec:boxes}): the primary and the alternate symbolic covers of the seven
+boxes with their scalar decisions and exact output digests (stages \texttt{compiled} and \texttt{other}).
+\item \dep{C:105} (Section~\ref{sec:pencil}): the interval search on the closed window with its restarts, the merger
+search and the controls (stages \texttt{native} and \texttt{quick}).
+\item \dep{C:graph} and \dep{C:sign} (Sections~\ref{sec:graph} and~\ref{sec:parents}): kernels and placements,
+parents, and the signed series (stage \texttt{quick}).
+\end{itemize}
+
+\paragraph{Overlap with earlier work.} The first family and the equality of its spectra are due to Conway and Sloane
+\cite{CS}, and the non-isometry for distinct weights to Cervi\~no and Hein \cite{CH}. The 105 pencil, its forward
+identity and its parameter symmetries come from the author's relative-index-two classification \cite{IT}, whose
+Remark~3.4 gives the reduction to the closed window; \cite{IT} does not assert that the members are non-isometric.
+The author's prime-index preprint \cite[Section~6]{PI}, posted on the same day as this edition, states the five exit
+slopes on $[-1,7]$ in its marked language, decided there by a separate search over the whole interval with a
+different program. The three
+exceptional rows were found in earlier unpublished computations of the project. This paper is assembled from
+unpublished AI-assisted project notes; every step that its proofs use is given here, and the notes are not cited.
+
+\paragraph{Computer and AI assistance.} The mathematics, the programs and this text were developed with substantial
+assistance from AI systems (large language models), working under the author's direction as several separate
+instances that wrote, ran and reviewed one another's work. In this edition AI systems carried out the following
+tasks: they found and proved the reductions of Sections~\ref{sec:transport} and~\ref{sec:unbounded} and the
+finite-search design of Section~\ref{sec:boxes}; they wrote all programs, including both symbolic covers, the
+reader and its fault tests; they ran every computation and compared the outputs; they wrote this text from earlier
+AI-assisted notes; and they reviewed one another's arguments, with a second reader for every section, an
+independent reimplementation where one is stated in this section, and a separate check of every citation against
+its source. The author directed the work and decided what to state. The decisive computations use exact integer
+and rational arithmetic.
+
+\paragraph{Independent checks and what remains shared.} The two compiled covers of Section~\ref{sec:boxes} share
+their authoring process, the unbounded-ratio reductions, Lemma~\ref{lem:basis}, the ellipsoid rule, the weak-minimum
+rule and the seven boxes; the agreement of their digests is a reproduction, not an independent proof. Written
+separately from them are: three implementations of the computations of Section~\ref{sec:family} (two in the package,
+one for this edition); a second implementation of the restarts of the 105 search, which finds at each restart ray one
+class at the five mergers and two elsewhere, with the same determinant-passing Grams and rejections; the boundary
+cover of Section~\ref{sec:unbounded}, written from the statements of the cap theorems rather than from the engines;
+and the placements, parents and signed series, rechecked from the printed numbers alone.
+The cone recursions of Section~\ref{sec:unbounded}, the translate computation of the height lemma and the four
+middle-ratio lists, were regenerated from their inequalities with byte-identical outputs, but by their authors'
+programs. Separately written programs check them only at sample points ($107$ for the height lemma and $8$ for the
+middle ratio, the latter without the supplied lists), which cannot detect a missed lower-dimensional face that the
+samples do not hit. This is the weakest independently checked step of the unbounded part; the other is the
+external premise \dep{T3}.
+A third program, written by a separate AI instance from the derivation of Section~\ref{sec:boxes} without reading
+or importing either engine, covers the whole closed box~7 cell by cell, every relatively open face and the strict
+face $B=108$ included, with no survivor (Section~\ref{sec:boxes}). That program is an internal check of the
+project and is not part of the package, so its results are reported here and not reproduced by the reader. It
+shares with the engines the method (Lemma~\ref{lem:basis}, the residual identity with ties and the ellipsoid rule),
+proved by hand in Section~\ref{sec:boxes}. In this edition the independent cover reaches box~7 only: the two compiled programs
+cover boxes~1--6, including the boundary cases left by the strict inequalities of Section~\ref{sec:unbounded}.
+A third complete computation on those six boxes remains open.
+
+\paragraph{Human review.} No human mathematical review of this work has taken place. There is no peer review and no
+independent human referee report.
+
+\paragraph{What is not claimed.}
+\begin{itemize}
+\item No claim of priority or novelty is made.
+\item Nothing is claimed about rank-four spectra outside the two families, about spectra whose placement graph has no
+edge, or about any bound on the number of classes of a general rank-four spectrum.
+\end{itemize}
+
+\paragraph{Licenses.} The programs are released under the MIT license. The paper, its TeX source, the guides, the data
+and the expected output are released under the Creative Commons Attribution 4.0 International license (CC BY 4.0).
+
+\begin{thebibliography}{9}\small
+\bibitem{CH} J.~M.~Cervi\~no and G.~Hein, \emph{The Conway--Sloane tetralattice pairs are non-isometric}, Adv.\ Math.\
+\textbf{228} (2011), no.~1, 153--166, \href{https://doi.org/10.1016/j.aim.2011.05.016}{doi:10.1016/j.aim.2011.05.016}.
+\bibitem{CHarxiv} J.~M.~Cervi\~no and G.~Hein, \emph{The Conway--Sloane tetralattice pairs are non-isometric},
+\href{https://arxiv.org/abs/0910.2127}{arXiv:0910.2127v1} (2009).
+\bibitem{CS} J.~H.~Conway and N.~J.~A.~Sloane, \emph{Four-dimensional lattices with the same theta series}, Internat.\
+Math.\ Res.\ Notices 1992, no.~4, 93--96, \href{https://doi.org/10.1155/S1073792892000102}{doi:10.1155/S1073792892000102}.
+\bibitem{IT} bigjokker, \emph{Four-dimensional lattices with a common index-two sublattice and equal theta series},
+version 2026-11-30, \href{https://doi.org/10.5281/zenodo.24702442}{doi:10.5281/zenodo.24702442}.
+\bibitem{PI} bigjokker, \emph{Isometric sublattices of prime index and the index-two hierarchy}, version 1.0.0 (2026),
+\href{https://doi.org/10.5281/zenodo.25627437}{doi:10.5281/zenodo.25627437}.
+\bibitem{Sch} A.~Schiemann, \emph{Ternary positive definite quadratic forms are determined by their theta series},
+Math.\ Ann.\ \textbf{308} (1997), 507--517, \href{https://doi.org/10.1007/s002080050086}{doi:10.1007/s002080050086}.
+\bibitem{T3} bigjokker, \emph{Sharp length cutoffs for ternary lattices}, version 1.0.0 (2026),
+\href{https://doi.org/10.5281/zenodo.25620599}{doi:10.5281/zenodo.25620599}.
+\end{thebibliography}
+\end{document}
